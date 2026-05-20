@@ -1,0 +1,2036 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SweetPod - Podcast discovery by vibe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+  <script async src="https://tally.so/widgets/embed.js"></script>
+  <style>
+/* ═══════════════════════════════════════════════
+   SweetPod — Global Stylesheet
+   Palette: Intense Blue #88A2FF · Neon Green #E2FC87
+            Deep Blue #253A82 · Bright Pink #FFB2F7
+            Light Blue #C0E0FF · Intense Purple #AB9DFF
+   ═══════════════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@200;300;400;500;600&display=swap');
+
+/* ── TOKENS ───────────────────────────────────── */
+:root {
+  --periwinkle:   #88A2FF;
+  --neon:         #E2FC87;
+  --navy:         #253A82;
+  --pink:         #FFB2F7;
+  --sky:          #C0E0FF;
+  --purple:       #AB9DFF;
+
+  --bg:           #f5f6ff;
+  --surface:      #ffffff;
+  --card-bg:      #ffffff;
+  --border:       rgba(136,162,255,.18);
+  --muted:        #8891b2;
+  --text:         #1a1f3c;
+  --text-light:   #5c6387;
+
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body:    'Jost', system-ui, sans-serif;
+
+  --radius-sm:    10px;
+  --radius-md:    16px;
+  --radius-lg:    24px;
+  --radius-pill:  999px;
+
+  --shadow-sm:    0 2px 8px rgba(37,58,130,.08);
+  --shadow-md:    0 6px 24px rgba(37,58,130,.12);
+  --shadow-lg:    0 16px 48px rgba(37,58,130,.14);
+
+  --hero-gradient: linear-gradient(135deg,
+      rgba(192,224,255,.55) 0%,
+      rgba(227,252,135,.35) 40%,
+      rgba(171,157,255,.25) 70%,
+      rgba(255,178,247,.3) 100%);
+}
+
+/* ── RESET & BASE ─────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+
+/* ── NAVIGATION ───────────────────────────────── */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 0 2.5rem;
+  height: 60px;
+  background: rgba(255,255,255,.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: var(--navy);
+  text-decoration: none;
+  letter-spacing: -.01em;
+  flex-shrink: 0;
+}
+
+.logo-mark {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--periwinkle), var(--purple));
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.nav-links {
+  display: flex;
+  gap: .25rem;
+  margin-left: auto;
+}
+
+.nav-link {
+  font-family: var(--font-body);
+  font-size: .9rem;
+  font-weight: 400;
+  color: var(--text-light);
+  text-decoration: none;
+  padding: .4rem .85rem;
+  border-radius: var(--radius-pill);
+  transition: color .18s, background .18s;
+}
+.nav-link:hover    { color: var(--navy); background: rgba(136,162,255,.1); }
+.nav-link.active   { color: var(--navy); font-weight: 500; background: rgba(136,162,255,.12); }
+
+.nav-right { margin-left: .75rem; flex-shrink: 0; }
+
+.nav-profile-btn {
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+  padding: .4rem 1rem;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--border);
+  background: transparent;
+  font-family: var(--font-body);
+  font-size: .85rem;
+  color: var(--navy);
+  cursor: pointer;
+  transition: background .18s, border-color .18s, box-shadow .18s;
+  text-decoration: none;
+}
+.nav-profile-btn:hover {
+  background: rgba(136,162,255,.1);
+  border-color: var(--periwinkle);
+  box-shadow: 0 0 0 3px rgba(136,162,255,.15);
+}
+
+/* ── HERO ─────────────────────────────────────── */
+.hero {
+  background: var(--hero-gradient);
+  padding: 5rem 2rem 4.5rem;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 70% at 80% 30%, rgba(227,252,135,.2) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 60% at 20% 80%, rgba(171,157,255,.18) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.hero-inner {
+  max-width: 820px;
+  margin: 0 auto;
+  text-align: center;
+  position: relative;
+}
+
+.eyebrow {
+  display: inline-block;
+  font-size: .75rem;
+  font-weight: 500;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--navy);
+  background: rgba(255,255,255,.7);
+  border: 1px solid rgba(136,162,255,.3);
+  border-radius: var(--radius-pill);
+  padding: .35rem 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 5vw, 4rem);
+  font-weight: 400;
+  line-height: 1.18;
+  color: var(--navy);
+  margin-bottom: 1.25rem;
+  letter-spacing: -.02em;
+}
+
+.hero h1 em {
+  font-style: italic;
+  background: linear-gradient(135deg, var(--periwinkle) 0%, var(--purple) 50%, var(--neon) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.lede {
+  font-size: 1.05rem;
+  color: var(--text-light);
+  max-width: 580px;
+  margin: 0 auto 2.25rem;
+  line-height: 1.7;
+}
+
+.actions {
+  display: flex;
+  gap: .75rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* ── BUTTONS ──────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  padding: .65rem 1.6rem;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-body);
+  font-size: .9rem;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform .18s, box-shadow .18s, background .18s, border-color .18s;
+  border: none;
+  background: var(--navy);
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(37,58,130,.28);
+}
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(37,58,130,.32);
+  background: #1e2f6e;
+}
+.btn:active { transform: translateY(0); }
+
+.btn.secondary {
+  background: rgba(255,255,255,.85);
+  color: var(--navy);
+  border: 1.5px solid rgba(136,162,255,.35);
+  box-shadow: var(--shadow-sm);
+}
+.btn.secondary:hover {
+  background: rgba(255,255,255,1);
+  border-color: var(--periwinkle);
+  box-shadow: 0 6px 18px rgba(136,162,255,.2);
+}
+
+/* ── RAINBOW BAR ──────────────────────────────── */
+.rainbow-bar {
+  height: 4px;
+  background: linear-gradient(90deg, var(--periwinkle), var(--purple), var(--pink), var(--neon), var(--sky), var(--periwinkle));
+  background-size: 200% 100%;
+  animation: shimmer 4s linear infinite;
+}
+@keyframes shimmer { to { background-position: 200% 0; } }
+
+/* ── STATS BAR ────────────────────────────────── */
+.stats-bar {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0;
+  background: #fff;
+  border-bottom: 1px solid var(--border);
+}
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1.25rem 2rem;
+  border-right: 1px solid var(--border);
+  flex: 1;
+  min-width: 130px;
+}
+.stat-item:last-child { border-right: none; }
+.stat-number {
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  font-weight: 400;
+  color: var(--navy);
+  letter-spacing: -.02em;
+}
+.stat-label {
+  font-size: .75rem;
+  color: var(--muted);
+  margin-top: .15rem;
+  text-align: center;
+}
+
+/* ── LAYOUT ───────────────────────────────────── */
+.page { min-height: 100vh; }
+
+.section      { padding: 4rem 2rem; }
+.section.alt  { background: var(--bg); }
+.section.white { background: #fff; }
+
+.inner {
+  max-width: 1160px;
+  margin: 0 auto;
+}
+
+.section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+}
+.section-head .sub {
+  max-width: 380px;
+  color: var(--text-light);
+  font-size: .95rem;
+  text-align: right;
+}
+.section-head h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--navy);
+  letter-spacing: -.02em;
+}
+.section-head h2 em {
+  font-style: italic;
+  color: var(--periwinkle);
+}
+
+.label {
+  display: block;
+  font-size: .72rem;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: .4rem;
+}
+
+/* ── CARDS ────────────────────────────────────── */
+.card {
+  background: #fff;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  padding: 1.5rem;
+  transition: box-shadow .2s, transform .2s;
+}
+.card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+/* ── GRID LAYOUT ──────────────────────────────── */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.25rem;
+}
+
+/* ── FEATURE CARDS ────────────────────────────── */
+.feature-card { position: relative; overflow: hidden; }
+.feature-card .accent {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--periwinkle), var(--purple));
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+}
+.feature-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: var(--navy);
+  margin-bottom: .5rem;
+  margin-top: .25rem;
+}
+.feature-card p {
+  font-size: .9rem;
+  color: var(--text-light);
+  line-height: 1.65;
+}
+
+/* ── HOW IT WORKS / STEPS ─────────────────────── */
+.steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+.step {
+  background: #fff;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  padding: 1.75rem;
+  box-shadow: var(--shadow-sm);
+}
+.step-num {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--periwinkle), var(--purple));
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1rem;
+  box-shadow: 0 4px 12px rgba(136,162,255,.35);
+}
+.step h4 {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: var(--navy);
+  margin-bottom: .5rem;
+}
+.step p { font-size: .9rem; color: var(--text-light); line-height: 1.65; }
+
+/* ── CATEGORY CARDS ───────────────────────────── */
+.categories-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: .9rem;
+}
+.category-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .5rem;
+  padding: 1.25rem 1rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  text-decoration: none;
+  color: var(--navy);
+  transition: transform .18s, box-shadow .18s;
+  text-align: center;
+}
+.category-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+.category-icon { font-size: 1.75rem; }
+.category-card h4 {
+  font-family: var(--font-display);
+  font-size: .9rem;
+  font-weight: 500;
+  line-height: 1.25;
+}
+.category-card span {
+  font-size: .75rem;
+  color: var(--muted);
+}
+
+/* ── FEATURED STRIP ───────────────────────────── */
+.featured-strip {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  padding-bottom: .75rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+.featured-strip::-webkit-scrollbar { height: 4px; }
+.featured-strip::-webkit-scrollbar-track { background: transparent; }
+.featured-strip::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+.featured-pod {
+  flex-shrink: 0;
+  width: 160px;
+}
+.featured-cover {
+  width: 160px;
+  height: 160px;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow .18s, transform .18s;
+}
+.featured-pod:hover .featured-cover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+.featured-info {
+  padding: .65rem .25rem .25rem;
+}
+.featured-info h4 {
+  font-family: var(--font-display);
+  font-size: .88rem;
+  font-weight: 500;
+  color: var(--navy);
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.featured-info p {
+  font-size: .75rem;
+  color: var(--muted);
+  margin-top: .1rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── TESTIMONIALS ─────────────────────────────── */
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.25rem;
+}
+.testimonial-card {
+  background: #fff;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.testimonial-quote {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-style: italic;
+  color: var(--navy);
+  line-height: 1.6;
+  flex: 1;
+}
+.testimonial-author {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+}
+.t-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--sky), var(--purple));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+.t-name  { font-weight: 500; font-size: .88rem; color: var(--navy); }
+.t-handle { font-size: .78rem; color: var(--muted); }
+
+/* ── WAITLIST SECTION ─────────────────────────── */
+.waitlist-section {
+  background: linear-gradient(135deg,
+    rgba(37,58,130,1) 0%,
+    rgba(37,58,130,.95) 40%,
+    rgba(80,70,180,.9) 100%);
+  position: relative;
+  overflow: hidden;
+  padding: 5rem 2rem;
+}
+.waitlist-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 80% at 90% 20%, rgba(227,252,135,.12) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 70% at 10% 80%, rgba(171,157,255,.15) 0%, transparent 60%);
+  pointer-events: none;
+}
+.waitlist-inner {
+  max-width: 640px;
+  margin: 0 auto;
+  text-align: center;
+  position: relative;
+}
+.waitlist-section .eyebrow {
+  background: rgba(255,255,255,.12);
+  border-color: rgba(255,255,255,.2);
+  color: rgba(255,255,255,.85);
+}
+.waitlist-section h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  font-weight: 400;
+  color: #fff;
+  margin: 1rem 0 .75rem;
+  letter-spacing: -.02em;
+}
+.waitlist-section h2 em {
+  font-style: italic;
+  color: var(--neon);
+}
+.waitlist-section .lede { color: rgba(255,255,255,.7); }
+.waitlist-form {
+  display: flex;
+  gap: .6rem;
+  max-width: 460px;
+  margin: 0 auto 1.25rem;
+  flex-wrap: wrap;
+}
+.waitlist-input {
+  flex: 1;
+  min-width: 200px;
+  padding: .7rem 1.2rem;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid rgba(255,255,255,.25);
+  background: rgba(255,255,255,.1);
+  color: #fff;
+  font-family: var(--font-body);
+  font-size: .9rem;
+  outline: none;
+  transition: border-color .18s, background .18s;
+}
+.waitlist-input::placeholder { color: rgba(255,255,255,.45); }
+.waitlist-input:focus {
+  border-color: var(--neon);
+  background: rgba(255,255,255,.14);
+}
+.waitlist-btn {
+  padding: .7rem 1.6rem;
+  border-radius: var(--radius-pill);
+  border: none;
+  background: var(--neon);
+  color: var(--navy);
+  font-family: var(--font-body);
+  font-size: .9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform .18s, box-shadow .18s;
+  box-shadow: 0 4px 14px rgba(226,252,135,.3);
+}
+.waitlist-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(226,252,135,.4);
+}
+.waitlist-success {
+  display: none;
+  background: rgba(226,252,135,.15);
+  border: 1px solid rgba(226,252,135,.3);
+  color: var(--neon);
+  border-radius: var(--radius-md);
+  padding: .75rem 1.25rem;
+  font-size: .9rem;
+  margin-bottom: .75rem;
+}
+.waitlist-count {
+  font-size: .8rem;
+  color: rgba(255,255,255,.5);
+  margin-top: .5rem;
+}
+
+/* ── PODCAST GRID (DISCOVER) ──────────────────── */
+.podcast-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(268px, 1fr));
+  gap: 1.1rem;
+}
+
+/* ── PODCAST CARD ─────────────────────────────── */
+.pc-card {
+  background: #fff;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform .2s, box-shadow .2s;
+}
+.pc-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+/* Cover — clickable gradient art */
+.pc-cover {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  height: 148px;
+  padding: .85rem;
+  text-decoration: none;
+  overflow: hidden;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.pc-cover::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent 30%, rgba(0,0,0,.22) 100%);
+  pointer-events: none;
+  transition: opacity .2s;
+}
+.pc-card:hover .pc-cover::after { opacity: 1.5; }
+
+.pc-cover-icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -60%);
+  font-size: 2.8rem;
+  filter: drop-shadow(0 2px 6px rgba(0,0,0,.18));
+  transition: transform .2s;
+  pointer-events: none;
+  z-index: 1;
+}
+.pc-card:hover .pc-cover-icon { transform: translate(-50%, -65%) scale(1.08); }
+
+/* Play overlay that appears on hover */
+.pc-listen-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .3rem;
+  background: rgba(37,58,130,.42);
+  backdrop-filter: blur(2px);
+  color: #fff;
+  font-family: var(--font-body);
+  font-size: .78rem;
+  font-weight: 600;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  opacity: 0;
+  transition: opacity .2s;
+  z-index: 2;
+  border-radius: 0;
+}
+.pc-card:hover .pc-listen-overlay { opacity: 1; }
+
+/* Trending badge */
+.trending-badge {
+  position: absolute;
+  top: .65rem;
+  right: .65rem;
+  background: rgba(255,255,255,.88);
+  backdrop-filter: blur(6px);
+  border-radius: var(--radius-pill);
+  font-size: .68rem;
+  font-weight: 600;
+  color: var(--navy);
+  padding: .2rem .6rem;
+  z-index: 3;
+  letter-spacing: .02em;
+}
+
+/* Card body */
+.pc-body {
+  padding: 1rem 1.1rem 1.2rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.pc-cat { margin-bottom: .5rem; }
+.pc-cat-chip {
+  display: inline-block;
+  font-size: .7rem;
+  font-weight: 600;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--periwinkle);
+  background: rgba(136,162,255,.1);
+  border-radius: var(--radius-pill);
+  padding: .2rem .65rem;
+}
+.pc-name {
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-weight: 500;
+  color: var(--navy);
+  line-height: 1.3;
+  margin-bottom: .25rem;
+}
+.pc-creator {
+  font-size: .76rem;
+  color: var(--muted);
+  margin-bottom: .6rem;
+}
+.pc-desc {
+  font-size: .84rem;
+  color: var(--text-light);
+  line-height: 1.6;
+  flex: 1;
+  margin-bottom: 1rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.pc-actions {
+  display: flex;
+  gap: .5rem;
+  align-items: center;
+}
+.pc-btn-listen {
+  display: inline-flex;
+  align-items: center;
+  gap: .38rem;
+  padding: .45rem 1.05rem;
+  border-radius: var(--radius-pill);
+  background: var(--navy);
+  color: #fff;
+  font-family: var(--font-body);
+  font-size: .8rem;
+  font-weight: 500;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: background .15s, transform .15s, box-shadow .15s;
+  box-shadow: 0 3px 10px rgba(37,58,130,.22);
+}
+.pc-btn-listen:hover {
+  background: #1e2f6e;
+  transform: translateY(-1px);
+  box-shadow: 0 5px 14px rgba(37,58,130,.3);
+}
+.pc-btn-follow {
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+  padding: .43rem .95rem;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--navy);
+  font-family: var(--font-body);
+  font-size: .8rem;
+  font-weight: 500;
+  border: 1.5px solid rgba(136,162,255,.35);
+  cursor: pointer;
+  transition: background .15s, border-color .15s, color .15s;
+}
+.pc-btn-follow:hover {
+  background: rgba(136,162,255,.1);
+  border-color: var(--periwinkle);
+}
+.pc-btn-follow.is-following {
+  background: rgba(226,252,135,.25);
+  border-color: rgba(136,162,255,.3);
+  color: #2a5a28;
+}
+.pc-btn-follow.is-following:hover {
+  background: rgba(255,178,247,.2);
+  border-color: var(--pink);
+  color: var(--navy);
+}
+
+/* Legacy aliases (in case other pages use old class names) */
+.podcast-card { background:#fff; border-radius:var(--radius-md); border:1px solid var(--border); box-shadow:var(--shadow-sm); overflow:hidden; }
+.pod-btn { display:inline-flex; align-items:center; gap:.35rem; padding:.38rem .85rem; border-radius:var(--radius-pill); font-size:.78rem; font-family:var(--font-body); font-weight:500; text-decoration:none; cursor:pointer; border:none; transition:background .15s; }
+.pod-btn.primary { background:var(--navy); color:#fff; }
+.pod-btn.ghost { background:rgba(136,162,255,.1); color:var(--navy); border:1px solid rgba(136,162,255,.25); }
+
+/* ── TOOLBAR (SEARCH + PILLS) ─────────────────── */
+.toolbar {
+  margin-bottom: 1.5rem;
+}
+.search {
+  width: 100%;
+  padding: .65rem 1.25rem;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--border);
+  background: #fff;
+  font-family: var(--font-body);
+  font-size: .9rem;
+  color: var(--text);
+  outline: none;
+  margin-bottom: 1rem;
+  transition: border-color .18s, box-shadow .18s;
+  box-shadow: var(--shadow-sm);
+}
+.search:focus {
+  border-color: var(--periwinkle);
+  box-shadow: 0 0 0 3px rgba(136,162,255,.15);
+}
+.search::placeholder { color: var(--muted); }
+
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+}
+.pill {
+  padding: .38rem .9rem;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--border);
+  background: #fff;
+  font-family: var(--font-body);
+  font-size: .8rem;
+  color: var(--text-light);
+  cursor: pointer;
+  transition: background .15s, border-color .15s, color .15s;
+  white-space: nowrap;
+}
+.pill:hover { background: rgba(136,162,255,.08); border-color: var(--periwinkle); color: var(--navy); }
+.pill.active { background: var(--navy); border-color: var(--navy); color: #fff; }
+
+.empty {
+  text-align: center;
+  color: var(--muted);
+  padding: 3rem 0;
+  font-size: .95rem;
+}
+.hidden { display: none !important; }
+
+/* ── PODS PAGE ────────────────────────────────── */
+.pods-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.25rem;
+}
+.pod-card {
+  background: #fff;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform .18s, box-shadow .18s;
+}
+.pod-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+.pod-cover {
+  height: 110px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3rem;
+}
+.pod-body { padding: 1.1rem 1.25rem 1.35rem; flex: 1; display: flex; flex-direction: column; }
+.pod-title {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: var(--navy);
+  line-height: 1.3;
+  margin-bottom: .25rem;
+}
+.pod-by { font-size: .78rem; color: var(--muted); margin-bottom: .6rem; }
+.pod-desc { font-size: .85rem; color: var(--text-light); line-height: 1.6; flex: 1; margin-bottom: .9rem; }
+.pod-meta { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .5rem; }
+.pod-tag {
+  font-size: .72rem;
+  font-weight: 500;
+  letter-spacing: .05em;
+  padding: .2rem .6rem;
+  border-radius: var(--radius-pill);
+  background: rgba(136,162,255,.12);
+  color: var(--navy);
+}
+
+/* ── FORM ELEMENTS ────────────────────────────── */
+.form-card { background: #fff; }
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: .4rem;
+  margin-bottom: 1rem;
+}
+.field label {
+  font-size: .82rem;
+  font-weight: 500;
+  color: var(--text-light);
+  letter-spacing: .02em;
+}
+.field input,
+.field textarea,
+.field select {
+  padding: .6rem 1rem;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border);
+  font-family: var(--font-body);
+  font-size: .9rem;
+  color: var(--text);
+  background: #fff;
+  outline: none;
+  transition: border-color .18s, box-shadow .18s;
+}
+.field input:focus,
+.field textarea:focus,
+.field select:focus {
+  border-color: var(--periwinkle);
+  box-shadow: 0 0 0 3px rgba(136,162,255,.12);
+}
+.field textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+.field input::placeholder,
+.field textarea::placeholder { color: var(--muted); }
+
+/* ── PROFILE BANNER ───────────────────────────── */
+.profile-banner {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  background: linear-gradient(135deg, rgba(136,162,255,.12), rgba(171,157,255,.1));
+  border: 1px solid rgba(136,162,255,.2);
+  border-radius: var(--radius-md);
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1.75rem;
+  flex-wrap: wrap;
+}
+.profile-banner-avatar {
+  font-size: 2.5rem;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--sky), var(--purple));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.profile-banner-info { flex: 1; min-width: 140px; }
+.profile-banner-info h3 {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 400;
+  color: var(--navy);
+}
+.profile-banner-info p { font-size: .85rem; color: var(--muted); }
+.profile-banner-actions { margin-left: auto; }
+
+/* ── MODAL ────────────────────────────────────── */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(26,31,60,.45);
+  backdrop-filter: blur(6px);
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+.modal {
+  background: #fff;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  padding: 2rem 2.25rem;
+  max-width: 460px;
+  width: 100%;
+  position: relative;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+.modal h3 {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 400;
+  color: var(--navy);
+  margin-bottom: .5rem;
+}
+.modal p { font-size: .9rem; color: var(--text-light); margin-bottom: 1.5rem; }
+.modal-close {
+  position: absolute;
+  top: 1rem;
+  right: 1.25rem;
+  font-size: 1.5rem;
+  line-height: 1;
+  border: none;
+  background: none;
+  cursor: pointer;
+  color: var(--muted);
+  transition: color .15s;
+}
+.modal-close:hover { color: var(--navy); }
+.modal-avatar-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin-top: .3rem;
+}
+
+/* ── FOOTER ───────────────────────────────────── */
+.footer {
+  text-align: center;
+  font-size: .82rem;
+  color: var(--muted);
+  padding: 2rem;
+  border-top: 1px solid var(--border);
+  background: #fff;
+}
+.footer a {
+  color: var(--periwinkle);
+  text-decoration: none;
+  transition: color .15s;
+}
+.footer a:hover { color: var(--navy); }
+
+/* ── QUIZ PAGE ────────────────────────────────── */
+.quiz-card {
+  background: #fff;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-md);
+  padding: 2.5rem;
+  max-width: 640px;
+  margin: 0 auto;
+}
+.quiz-progress {
+  display: flex;
+  gap: .4rem;
+  margin-bottom: 2rem;
+}
+.quiz-dot {
+  height: 4px;
+  flex: 1;
+  border-radius: 4px;
+  background: var(--border);
+  transition: background .25s;
+}
+.quiz-dot.done { background: var(--periwinkle); }
+.quiz-dot.active { background: linear-gradient(90deg, var(--periwinkle), var(--purple)); }
+.quiz-q {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 400;
+  color: var(--navy);
+  margin-bottom: 1.5rem;
+  line-height: 1.35;
+}
+.quiz-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: .75rem;
+}
+.quiz-option {
+  padding: 1rem 1.1rem;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--border);
+  background: #fff;
+  font-family: var(--font-body);
+  font-size: .9rem;
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color .15s, background .15s, transform .15s;
+  text-align: left;
+  line-height: 1.4;
+}
+.quiz-option:hover { border-color: var(--periwinkle); background: rgba(136,162,255,.06); transform: translateY(-1px); }
+.quiz-option.selected { border-color: var(--periwinkle); background: rgba(136,162,255,.12); color: var(--navy); font-weight: 500; }
+.quiz-result {
+  text-align: center;
+  padding: 1rem 0;
+}
+.quiz-result-icon { font-size: 3.5rem; margin-bottom: 1rem; }
+.quiz-result h3 {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 400;
+  color: var(--navy);
+  margin-bottom: .5rem;
+}
+.quiz-result p { color: var(--text-light); font-size: .95rem; margin-bottom: 1.5rem; }
+.quiz-recs h4 {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  color: var(--navy);
+  margin-bottom: .75rem;
+  text-align: left;
+}
+.quiz-rec-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  padding: .4rem .9rem;
+  border-radius: var(--radius-pill);
+  background: rgba(136,162,255,.1);
+  border: 1px solid rgba(136,162,255,.2);
+  font-size: .82rem;
+  color: var(--navy);
+  margin: .25rem;
+}
+
+/* ── RESPONSIVE ───────────────────────────────── */
+@media (max-width: 700px) {
+  .nav { padding: 0 1.25rem; }
+  .nav-links .nav-link { padding: .35rem .55rem; font-size: .82rem; }
+  .hero { padding: 3.5rem 1.25rem 3rem; }
+  .section { padding: 2.5rem 1.25rem; }
+  .section-head { flex-direction: column; align-items: flex-start; }
+  .section-head .sub { text-align: left; }
+  .stat-item { padding: 1rem; min-width: 90px; }
+  .categories-grid { grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); }
+  .quiz-options { grid-template-columns: 1fr; }
+  .waitlist-form { flex-direction: column; }
+  .waitlist-input, .waitlist-btn { width: 100%; }
+  .modal { padding: 1.5rem; }
+}
+
+  </style>
+</head>
+<body>
+  <div style="background:linear-gradient(90deg,#253A82,#88A2FF,#AB9DFF);text-align:center;padding:.55rem 1rem;font-family:var(--font-body);font-size:.82rem;color:#fff;letter-spacing:.04em;">
+    ✦ SweetPod Club — exclusive features coming soon
+  </div>
+  <nav class="nav">
+    <a class="logo" href="index.html"><svg width="32" height="32" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" style="display:inline-block;vertical-align:middle;flex-shrink:0;margin-right:2px"><path d="M4,46 C4,22 16,4 40,4 C54,4 58,16 58,36 C58,52 50,60 36,60 C16,60 4,56 4,46Z" fill="#C0E0FF"/><path d="M96,46 C96,22 84,4 60,4 C46,4 42,16 42,36 C42,52 50,60 64,60 C84,60 96,56 96,46Z" fill="#AB9DFF"/><path d="M4,54 C4,78 16,96 40,96 C54,96 58,84 58,64 C58,48 50,40 36,40 C16,40 4,44 4,54Z" fill="#E3FC87"/><circle cx="69" cy="69" r="27" fill="#253A82"/></svg> SweetPod</a>
+    <div class="nav-links">
+      <a class="nav-link active" href="index.html">Home</a>
+      <a class="nav-link" href="discover.html">Discover</a>
+      <a class="nav-link" href="pods.html">Loops</a>
+      <a class="nav-link" href="quiz.html">Quiz</a>
+      <a class="nav-link" href="profile.html">My Profile</a>
+      <a class="nav-link" href="club.html" style="color:var(--purple);font-weight:500;">✦ Club</a>
+    </div>
+    <div class="nav-right" id="navRight">
+      <button class="nav-profile-btn" onclick="openProfileModal()">Sign in / Profile</button>
+    </div>
+  </nav>
+
+  <!-- Profile Modal -->
+  <div class="modal-overlay hidden" id="profileModal">
+    <div class="modal">
+      <button class="modal-close" onclick="closeProfileModal()">×</button>
+      <h3>Your SweetPod Profile</h3>
+      <p>Create a local profile to build Loops and track follows. No account needed — saved in your browser.</p>
+
+      <!-- Return user sign-in -->
+      <div id="returnUserPanel" style="display:none;margin-bottom:1.25rem;background:rgba(136,162,255,.08);border:1.5px solid rgba(136,162,255,.2);border-radius:14px;padding:1.1rem 1.25rem;">
+        <div style="font-size:.75rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--periwinkle);margin-bottom:.5rem;">Welcome back</div>
+        <div style="display:flex;align-items:center;gap:.85rem;flex-wrap:wrap;">
+          <div style="font-size:2rem;" id="returnAvatarDisplay"></div>
+          <div style="flex:1;min-width:120px;">
+            <div style="font-family:var(--font-display);font-size:1.1rem;color:var(--navy);" id="returnDisplayName"></div>
+            <div style="font-size:.82rem;color:var(--muted);" id="returnHandle"></div>
+          </div>
+          <button class="btn" onclick="signBackIn()" style="font-size:.85rem;padding:.5rem 1.15rem;">Sign back in</button>
+        </div>
+        <div style="margin-top:.85rem;border-top:1px solid rgba(136,162,255,.15);padding-top:.85rem;font-size:.8rem;color:var(--muted);">Not you? <button onclick="dismissReturnUser()" style="background:none;border:none;color:var(--periwinkle);cursor:pointer;font-size:.8rem;font-family:var(--font-body);">Create a new profile →</button></div>
+      </div>
+
+      <div id="profileForm">
+        <div class="field"><label for="pUsername">Choose a username</label><input id="pUsername" type="text" placeholder="@podhunter" maxlength="28" oninput="checkReturnUser()"></div>
+        <div class="field"><label for="pDisplay">Display name</label><input id="pDisplay" type="text" placeholder="Your name" maxlength="42"></div>
+        <div class="field"><label>Pick an avatar</label>
+          <div id="avatarRow" style="display:grid;grid-template-columns:repeat(8,1fr);gap:6px;max-height:220px;overflow-y:auto;padding:8px;background:rgba(136,162,255,.07);border-radius:12px;border:1.5px solid rgba(136,162,255,.18);">
+          </div>
+          <div style="font-size:.75rem;color:var(--muted);margin-top:4px;">Scroll to see more · Selected: <span id="avatarPreview" style="font-size:1rem;">🎙️</span></div>
+        </div>
+        <div class="field" style="margin-bottom:.75rem;">
+          <label style="display:flex;align-items:flex-start;gap:.65rem;cursor:pointer;font-size:.85rem;color:var(--text-light);font-weight:400;">
+            <input type="checkbox" id="privacyCheck" style="margin-top:3px;accent-color:var(--navy);width:16px;height:16px;flex-shrink:0;" onchange="document.getElementById('saveProfileBtn').disabled=!this.checked;document.getElementById('saveProfileBtn').style.opacity=this.checked?'1':'.4';document.getElementById('saveProfileBtn').style.cursor=this.checked?'pointer':'not-allowed';">
+            <span>I agree to the <a href="privacy.html" target="_blank" style="color:var(--periwinkle);text-decoration:underline;">Privacy Policy</a> and <a href="tos.html" target="_blank" style="color:var(--periwinkle);text-decoration:underline;">Terms of Service</a>. I understand my display name is visible to other users and my data is stored securely.</span>
+          </label>
+        </div>
+        <button class="btn" id="saveProfileBtn" onclick="saveProfile()" style="width:100%;opacity:.4;cursor:not-allowed;" disabled>Save Profile</button>
+      </div>
+      <div id="profileView" class="hidden">
+        <div style="text-align:center;padding:1rem 0;">
+          <div style="font-size:3rem;margin-bottom:.5rem;" id="pAvatarDisplay"></div>
+          <div style="font-family:var(--font-display);font-size:1.6rem;" id="pDisplayDisplay"></div>
+          <div style="color:var(--muted);margin-bottom:1.25rem;" id="pHandleDisplay"></div>
+          <div style="display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap;">
+            <a class="btn" href="pods.html">My Loops</a>
+            <button class="btn secondary" onclick="editProfile()">Edit Profile</button>
+            <button class="btn secondary" onclick="clearProfile()">Sign out</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main class="page">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="eyebrow">Podcast discovery for every mood</div>
+        <h1>Discover podcasts based on <em>your vibe</em></h1>
+        <p class="lede">SweetPod helps you find podcasts that fit your mood, attention span, and curiosity. Browse 130+ curated podcasts across 25 genres, follow curated Loops, and take a taste quiz for personalized listening ideas.</p>
+        <div class="actions">
+          <a class="btn" href="discover.html">Browse Podcasts</a>
+          <a class="btn secondary" href="pods.html">Loops</a>
+          <a class="btn secondary" href="quiz.html">Take Quiz</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="rainbow-bar"></div>
+
+    <!-- STATS BAR -->
+    <div class="stats-bar">
+      <div class="stat-item"><div class="stat-number">130+</div><div class="stat-label">Curated podcasts</div></div>
+      <div class="stat-item"><div class="stat-number">25</div><div class="stat-label">Genre categories</div></div>
+      <div class="stat-item"><div class="stat-number">25</div><div class="stat-label">Mood playlists</div></div>
+      <div class="stat-item"><div class="stat-number">∞</div><div class="stat-label">Loops to create</div></div>
+      <div class="stat-item"><div class="stat-number">0</div><div class="stat-label">Accounts needed</div></div>
+    </div>
+
+    <!-- HOW IT WORKS -->
+    <section class="section alt">
+      <div class="inner">
+        <div class="section-head"><div><span class="label">Get started</span><h2>How <em>SweetPod</em> works</h2></div></div>
+        <div class="steps">
+          <div class="step"><div class="step-num">1</div><h4>Browse or search</h4><p>Explore 130+ thoughtfully curated podcasts across 25 genres — from business and comedy to kids & family and philosophy.</p></div>
+          <div class="step"><div class="step-num">2</div><h4>Take the taste quiz</h4><p>Answer five quick questions and get a SweetPod listening style with personalized show and Loop recommendations.</p></div>
+          <div class="step"><div class="step-num">3</div><h4>Build your Loops</h4><p>Create Pinterest-style boards — "True Crime Sundays", "Founder Energy", "Cozy Bedtime Listens" — and follow others.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CATEGORIES -->
+    <section class="section white">
+      <div class="inner">
+        <div class="section-head"><div><span class="label">Browse by genre</span><h2>Podcast <em>categories</em></h2></div><p class="sub">Pick a vibe and dive straight into the right genre for your moment.</p></div>
+        <div class="categories-grid">
+          <a class="category-card" href="discover.html?cat=Business" style="background:linear-gradient(135deg,rgba(227,252,135,.3),rgba(136,162,255,.15));"><span class="category-icon">💼</span><h4>Business</h4><span>12 shows</span></a>
+          <a class="category-card" href="discover.html?cat=Comedy" style="background:linear-gradient(135deg,rgba(255,178,247,.3),rgba(227,252,135,.2));"><span class="category-icon">😂</span><h4>Comedy</h4><span>8 shows</span></a>
+          <a class="category-card" href="discover.html?cat=Lifestyle" style="background:linear-gradient(135deg,rgba(255,178,247,.25),rgba(171,157,255,.2));"><span class="category-icon">✨</span><h4>Lifestyle</h4><span>6 shows</span></a>
+          <a class="category-card" href="discover.html?cat=Wellness" style="background:linear-gradient(135deg,rgba(227,252,135,.25),rgba(192,224,255,.3));"><span class="category-icon">🌿</span><h4>Wellness</h4><span>8 shows</span></a>
+          <a class="category-card" href="discover.html?cat=Self+Improvement" style="background:linear-gradient(135deg,rgba(136,162,255,.2),rgba(227,252,135,.25));"><span class="category-icon">🚀</span><h4>Self Improvement</h4><span>5 shows</span></a>
+          <a class="category-card" href="discover.html?cat=Storytelling" style="background:linear-gradient(135deg,rgba(171,157,255,.3),rgba(136,162,255,.2));"><span class="category-icon">📖</span><h4>Storytelling</h4><span>9 shows</span></a>
+          <a class="category-card" href="discover.html?cat=True+Crime" style="background:linear-gradient(135deg,rgba(37,58,130,.1),rgba(171,157,255,.25));"><span class="category-icon">🔍</span><h4>True Crime</h4><span>6 shows</span></a>
+          <a class="category-card" href="discover.html?cat=Education" style="background:linear-gradient(135deg,rgba(192,224,255,.4),rgba(136,162,255,.2));"><span class="category-icon">🧠</span><h4>Education</h4><span>7 shows</span></a>
+          <a class="category-card" href="discover.html?cat=Science" style="background:linear-gradient(135deg,rgba(136,162,255,.25),rgba(192,224,255,.3));"><span class="category-icon">🔬</span><h4>Science</h4><span>5 shows</span></a>
+          <a class="category-card" href="discover.html?cat=Technology" style="background:linear-gradient(135deg,rgba(136,162,255,.25),rgba(37,58,130,.1));"><span class="category-icon">⚡</span><h4>Technology</h4><span>6 shows</span></a>
+          <a class="category-card" href="discover.html?cat=Politics" style="background:linear-gradient(135deg,rgba(37,58,130,.12),rgba(136,162,255,.2));"><span class="category-icon">🗳️</span><h4>Politics</h4><span>5 shows</span></a>
+          <a class="category-card" href="discover.html?cat=News" style="background:linear-gradient(135deg,rgba(192,224,255,.3),rgba(37,58,130,.1));"><span class="category-icon">📰</span><h4>News</h4><span>4 shows</span></a>
+          <a class="category-card" href="discover.html?cat=Celebrity" style="background:linear-gradient(135deg,rgba(255,178,247,.2),rgba(171,157,255,.25));"><span class="category-icon">⭐</span><h4>Celebrity</h4><span>4 shows</span></a>
+          <a class="category-card" href="discover.html?cat=Pop+Culture" style="background:linear-gradient(135deg,rgba(171,157,255,.25),rgba(255,178,247,.2));"><span class="category-icon">🎬</span><h4>Pop Culture</h4><span>4 shows</span></a>
+          <a class="category-card" href="discover.html?cat=Relationships" style="background:linear-gradient(135deg,rgba(255,178,247,.3),rgba(192,224,255,.25));"><span class="category-icon">💕</span><h4>Relationships</h4><span>3 shows</span></a>
+          <a class="category-card" href="discover.html?cat=Finance" style="background:linear-gradient(135deg,rgba(227,252,135,.3),rgba(136,162,255,.15));"><span class="category-icon">💰</span><h4>Finance</h4><span>5 shows</span></a>
+          <a class="category-card" href="discover.html?cat=Sports" style="background:linear-gradient(135deg,rgba(192,224,255,.3),rgba(227,252,135,.2));"><span class="category-icon">🏆</span><h4>Sports</h4><span>6 shows</span></a>
+          <a class="category-card" href="discover.html?cat=History" style="background:linear-gradient(135deg,rgba(227,252,135,.2),rgba(37,58,130,.12));"><span class="category-icon">🏛️</span><h4>History</h4><span>5 shows</span></a>
+          <a class="category-card" href="discover.html?cat=Philosophy" style="background:linear-gradient(135deg,rgba(171,157,255,.2),rgba(37,58,130,.12));"><span class="category-icon">🤔</span><h4>Philosophy</h4><span>3 shows</span></a>
+          <a class="category-card" href="discover.html?cat=Society" style="background:linear-gradient(135deg,rgba(255,178,247,.2),rgba(171,157,255,.2));"><span class="category-icon">🌍</span><h4>Society</h4><span>5 shows</span></a>
+          <a class="category-card" href="discover.html?cat=Gaming" style="background:linear-gradient(135deg,rgba(171,157,255,.25),rgba(136,162,255,.2));"><span class="category-icon">🎮</span><h4>Gaming</h4><span>4 shows</span></a>
+          <a class="category-card" href="discover.html?cat=Books" style="background:linear-gradient(135deg,rgba(192,224,255,.3),rgba(171,157,255,.2));"><span class="category-icon">📚</span><h4>Books</h4><span>3 shows</span></a>
+          <a class="category-card" href="discover.html?cat=Parenting" style="background:linear-gradient(135deg,rgba(192,224,255,.3),rgba(227,252,135,.15));"><span class="category-icon">👨‍👩‍👧</span><h4>Parenting</h4><span>4 shows</span></a>
+          <a class="category-card" href="discover.html?cat=Kids+%26+Family" style="background:linear-gradient(135deg,rgba(255,178,247,.3),rgba(227,252,135,.25));"><span class="category-icon">👶</span><h4>Kids & Family</h4><span>7 shows</span></a>
+          <a class="category-card" href="discover.html?cat=Fashion" style="background:linear-gradient(135deg,rgba(255,178,247,.25),rgba(171,157,255,.2));"><span class="category-icon">👗</span><h4>Fashion</h4><span>3 shows</span></a>
+          <a class="category-card" href="discover.html?cat=Motivation" style="background:linear-gradient(135deg,rgba(227,252,135,.25),rgba(255,178,247,.2));"><span class="category-icon">💥</span><h4>Motivation</h4><span>3 shows</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURED PODCASTS -->
+    <section class="section alt">
+      <div class="inner">
+        <div class="section-head"><div><span class="label">Editor's picks</span><h2>Featured <em>podcasts</em></h2></div><a class="btn secondary" href="discover.html">View all</a></div>
+        <div class="featured-strip" id="featuredStrip"></div>
+      </div>
+    </section>
+
+    <!-- WHAT YOU CAN DO -->
+    <section class="section white">
+      <div class="inner">
+        <div class="section-head">
+          <div><span class="label">What you can do</span><h2>Podcast discovery with <em>curated listening spaces</em></h2></div>
+          <p class="sub">Everything runs in-browser. Loops, follows, and quiz results are saved with localStorage.</p>
+        </div>
+        <div class="grid">
+          <article class="card feature-card"><div class="accent"></div><h3>Browse 130+ podcasts</h3><p>Explore podcast cards with creator names, categories, short descriptions, and direct listen links across 25 genres — from kids stories to philosophy, true crime to K-pop culture.</p></article>
+          <article class="card feature-card"><div class="accent"></div><h3>Mood Playlists</h3><p>Discover 25 curated mood playlists — from Hot Girl Walk and Sad Girl Autumn to Coffee Shop Jazz and K-pop Mix. Something for every moment.</p></article>
+          <article class="card feature-card"><div class="accent"></div><h3>Create Loops</h3><p>Make Pinterest-style boards for podcast collections: true crime nights, founder stories, comfort listens, or learning sprints.</p></article>
+          <article class="card feature-card"><div class="accent"></div><h3>Take the quiz</h3><p>Answer five quick questions and get a SweetPod podcast style with recommended shows, loops, and your listener personality.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- BEDTIME SLIDER -->
+    <section class="section" style="background:linear-gradient(180deg,#0d1030 0%,#111844 60%,#1a2158 100%);padding:5rem 2rem;position:relative;overflow:hidden;">
+      <div id="starsCanvas" style="position:absolute;inset:0;pointer-events:none;overflow:hidden;"></div>
+      <div class="inner" style="position:relative;z-index:1;">
+        <div class="section-head" style="margin-bottom:2rem;">
+          <div>
+            <span class="label" style="color:rgba(192,224,255,.55);">Wind down</span>
+            <h2 style="color:#fff;font-family:var(--font-display);font-size:clamp(1.6rem,3vw,2.4rem);font-weight:400;letter-spacing:-.02em;">Bedtime <em style="font-style:italic;color:#AB9DFF;">favourites</em></h2>
+          </div>
+          <p style="color:rgba(255,255,255,.5);font-size:.9rem;max-width:280px;text-align:right;">Soft stories and calm voices to drift off to</p>
+        </div>
+        <div style="position:relative;">
+          <div id="bedtimeSlider" style="display:flex;gap:1.25rem;overflow:hidden;border-radius:20px;"></div>
+          <div id="sliderDots" style="display:flex;justify-content:center;gap:.5rem;margin-top:1.5rem;"></div>
+          <button onclick="slidePrev()" aria-label="Previous" style="position:absolute;left:-1.2rem;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.1);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.15);color:#fff;font-size:1.2rem;cursor:pointer;transition:background .2s;display:flex;align-items:center;justify-content:center;" onmouseenter="this.style.background='rgba(171,157,255,.35)'" onmouseleave="this.style.background='rgba(255,255,255,.1)'">‹</button>
+          <button onclick="slideNext()" aria-label="Next" style="position:absolute;right:-1.2rem;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.1);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.15);color:#fff;font-size:1.2rem;cursor:pointer;transition:background .2s;display:flex;align-items:center;justify-content:center;" onmouseenter="this.style.background='rgba(171,157,255,.35)'" onmouseleave="this.style.background='rgba(255,255,255,.1)'">›</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- NIGHTTIME PODCASTS GRID -->
+    <section class="section" style="background:linear-gradient(180deg,#1a2158 0%,#0f1428 100%);padding:4rem 2rem 5rem;position:relative;overflow:hidden;">
+      <div class="inner" style="position:relative;z-index:1;">
+        <div class="section-head" style="margin-bottom:2.5rem;">
+          <div>
+            <span class="label" style="color:rgba(192,224,255,.55);">🌙 Night time listening</span>
+            <h2 style="color:#fff;font-family:var(--font-display);font-size:clamp(1.6rem,3vw,2.4rem);font-weight:400;letter-spacing:-.02em;">Calm voices for <em style="font-style:italic;color:#E3FC87;">quiet nights</em></h2>
+          </div>
+          <p style="color:rgba(255,255,255,.5);font-size:.9rem;max-width:280px;text-align:right;">Bedtime stories, gentle narration, and sleep-friendly shows</p>
+        </div>
+        <div id="nightGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.1rem;"></div>
+      </div>
+    </section>
+
+    <!-- WAITLIST -->
+    <section class="waitlist-section">
+      <div class="waitlist-inner">
+        <div class="eyebrow">SweetPod Club — Coming Soon</div>
+        <h2>Join the <em>early access</em> list</h2>
+        <p class="lede">Be first in line for SweetPod Club: social Loops, cross-device sync, collaborative playlists, and listener profiles.</p>
+        <div style="display:flex;justify-content:center;margin-top:1.5rem;">
+          <button
+            data-tally-open="eq0yve"
+            data-tally-emoji-text="🍬"
+            data-tally-emoji-animation="wave"
+            class="waitlist-btn"
+            style="font-size:1rem;padding:.85rem 2.2rem;cursor:pointer;">
+            🍬 Join the Waitlist
+          </button>
+        </div>
+        <p style="color:rgba(255,255,255,.4);font-size:.8rem;margin-top:1rem;">Takes 30 seconds · No spam ever</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    © 2026 SweetPod · <a href="discover.html">Discover</a> · <a href="pods.html">Loops</a> · <a href="quiz.html">Quiz</a> · <a href="profile.html">My Profile</a>
+  </footer>
+
+  <script>
+    // ── FEATURED PODCASTS ──
+    const featuredPodcasts = [
+      { name:"How I Built This", creator:"Guy Raz", category:"Business", gradient:"linear-gradient(135deg,#E3FC87,#88A2FF)", url:"https://open.spotify.com/search/How%20I%20Built%20This/podcasts" },
+      { name:"Radiolab", creator:"WNYC Studios", category:"Science", gradient:"linear-gradient(135deg,#88A2FF,#C0E0FF)", url:"https://open.spotify.com/search/Radiolab/podcasts" },
+      { name:"Anything Goes", creator:"Emma Chamberlain", category:"Lifestyle", gradient:"linear-gradient(135deg,#FFB2F7,#E3FC87)", url:"https://open.spotify.com/search/Anything%20Goes/podcasts" },
+      { name:"Huberman Lab", creator:"Dr. Andrew Huberman", category:"Wellness", gradient:"linear-gradient(135deg,#C0E0FF,#88A2FF)", url:"https://open.spotify.com/search/Huberman%20Lab/podcasts" },
+      { name:"Crime Junkie", creator:"AudioChuck", category:"True Crime", gradient:"linear-gradient(135deg,#253A82,#88A2FF)", url:"https://open.spotify.com/search/Crime%20Junkie/podcasts" },
+      { name:"Heavyweight", creator:"Jonathan Goldstein", category:"Storytelling", gradient:"linear-gradient(135deg,#253A82,#AB9DFF)", url:"https://open.spotify.com/search/Heavyweight/podcasts" },
+      { name:"Conan O'Brien Needs a Friend", creator:"Team Coco", category:"Comedy", gradient:"linear-gradient(135deg,#FFB2F7,#E3FC87)", url:"https://open.spotify.com/search/Conan%20O%27Brien%20Needs%20a%20Friend/podcasts" },
+      { name:"Hard Fork", creator:"Kevin Roose & Casey Newton", category:"Technology", gradient:"linear-gradient(135deg,#88A2FF,#253A82)", url:"https://open.spotify.com/search/Hard%20Fork/podcasts" },
+      { name:"Goodnight Stories for Rebel Girls", creator:"Rebel Girls", category:"Kids & Family", gradient:"linear-gradient(135deg,#FFB2F7,#AB9DFF)", url:"https://open.spotify.com/search/Goodnight%20Stories%20for%20Rebel%20Girls/podcasts" },
+      { name:"The Diary Of A CEO", creator:"Steven Bartlett", category:"Business", gradient:"linear-gradient(135deg,#15182f,#AB9DFF)", url:"https://open.spotify.com/search/The%20Diary%20Of%20A%20CEO/podcasts" },
+      { name:"Call Her Daddy", creator:"Alex Cooper", category:"Lifestyle", gradient:"linear-gradient(135deg,#AB9DFF,#FFB2F7)", url:"https://open.spotify.com/search/Call%20Her%20Daddy/podcasts" },
+      { name:"Pardon My Take", creator:"Barstool Sports", category:"Sports", gradient:"linear-gradient(135deg,#E3FC87,#FFB2F7)", url:"https://open.spotify.com/search/Pardon%20My%20Take/podcasts" },
+      { name:"New Heights", creator:"Jason & Travis Kelce", category:"Sports", gradient:"linear-gradient(135deg,#88A2FF,#E3FC87)", url:"https://open.spotify.com/search/New%20Heights/podcasts" },
+      { name:"Good Inside", creator:"Dr. Becky Kennedy", category:"Parenting", gradient:"linear-gradient(135deg,#FFB2F7,#C0E0FF)", url:"https://open.spotify.com/search/Good%20Inside/podcasts" },
+      { name:"Philosophize This!", creator:"Stephen West", category:"Philosophy", gradient:"linear-gradient(135deg,#253A82,#AB9DFF)", url:"https://open.spotify.com/search/Philosophize%20This%21/podcasts" },
+    ];
+
+    document.getElementById("featuredStrip").innerHTML = featuredPodcasts.map(p => `
+      <a class="featured-pod" href="${p.url}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;color:inherit;">
+        <div class="featured-cover" style="background:${p.gradient}"></div>
+        <div class="featured-info">
+          <h4>${p.name}</h4>
+          <p>${p.creator} · ${p.category}</p>
+        </div>
+      </a>`).join("");
+
+    // ── PROFILE ──
+    const PROFILE_KEY      = "sweetpod_profile";
+    const USERNAME_REG_KEY = "sweetpod_username_registry"; // { "@handle": { display, avatar, createdAt } }
+    let selectedAvatar = "🎙️";
+
+    // ── AVATAR EMOJI LIST ──
+    const AVATAR_EMOJIS = [
+      // Audio & Podcast
+      "🎙️","🎧","🎵","🎶","🎤","📻","🎼","🎹","🥁","🎸","🎺","🎻","🪗","🪘",
+      // Nature & Sky
+      "🌙","⭐","🌟","☀️","🌈","🌊","🌿","🍃","🌸","🌺","🌻","🍀","🌴","🦋",
+      "🐝","🌙","🪐","🔭","❄️","🌙",
+      // Food & Drink
+      "☕","🍵","🧋","🍕","🍓","🍉","🍋","🥑","🧁","🍩","🍪","🎂","🍫","🧃",
+      // Activity & Hobby
+      "📚","🎮","🎨","✏️","🖊️","📖","🔬","🧩","♟️","🎭","🎬","📷","🖼️","🗺️",
+      "🧸","🎯","🏆","🥇","🎪","🎡",
+      // Travel & Places
+      "✈️","🚀","🏕️","🏖️","🗽","🏔️","🌍","🧳","🏠","🏡",
+      // Animals
+      "🐶","🐱","🐼","🦊","🐨","🐸","🦁","🐯","🦄","🐙","🦜","🐬","🦉","🐧",
+      "🦋","🐳","🦩","🐺","🦝","🐇",
+      // Objects & Symbols
+      "⚡","💡","🔮","🎁","💎","🧲","🕹️","🎲","🪄","🧿","💫","🌀","🔑","🏷️",
+      // People & Expressions
+      "😊","🥳","😎","🤩","🧘","👑","🧙","🧜","🧚","🦸","🌻","💪"
+    ];
+
+    // Build avatar grid dynamically
+    (function buildAvatarGrid(){
+      const row = document.getElementById("avatarRow");
+      if(!row){ document.addEventListener("DOMContentLoaded", buildAvatarGrid); return; }
+      AVATAR_EMOJIS.forEach((em, i) => {
+        const span = document.createElement("span");
+        span.className = "avatar-option";
+        span.dataset.avatar = em;
+        span.textContent = em;
+        span.title = em;
+        span.style.cssText = `font-size:1.4rem;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;border:2.5px solid ${i===0?"var(--periwinkle)":"transparent"};cursor:pointer;transition:border-color .15s,transform .15s;`;
+        span.onmouseenter = () => { if(span.dataset.avatar!==selectedAvatar) span.style.transform="scale(1.2)"; };
+        span.onmouseleave = () => { span.style.transform="scale(1)"; };
+        span.onclick = () => selectAvatar(span);
+        row.appendChild(span);
+      });
+    })();
+
+    function selectAvatar(el){
+      document.querySelectorAll(".avatar-option").forEach(a => { a.style.borderColor="transparent"; a.style.transform="scale(1)"; });
+      el.style.borderColor = "var(--periwinkle)";
+      el.style.transform = "scale(1.15)";
+      selectedAvatar = el.dataset.avatar;
+      const preview = document.getElementById("avatarPreview");
+      if(preview) preview.textContent = selectedAvatar;
+    }
+
+    // ── USERNAME MODERATION ──
+    // ── USERNAME BANNED WORDS ──
+    // Normalise leet speak before checking
+    function normaliseLeet(s){
+      return s
+        .replace(/^@/,"")
+        .toLowerCase()
+        .replace(/[^a-z0-9]/g,"")  // strip all non-alphanumeric
+        .replace(/0/g,"o")
+        .replace(/1/g,"i")
+        .replace(/3/g,"e")
+        .replace(/4/g,"a")
+        .replace(/5/g,"s")
+        .replace(/6/g,"g")
+        .replace(/7/g,"t")
+        .replace(/8/g,"b")
+        .replace(/9/g,"g")
+        .replace(/ph/g,"f")
+        .replace(/ck/g,"k");
+    }
+
+    const BANNED_WORDS = [
+      // ── PROFANITY ──
+      "fuck","fuk","fck","fcuk","fucc","fudge","phuck","fvck",
+      "shit","sht","shyt","shiz","crap",
+      "bitch","biatch","bytch","beetch",
+      "ass","arse","asshole","arsehole","asswipe","jackass","dumbass","badass",
+      "bastard","bastad",
+      "damn","dammit",
+      "cunt","kunt",
+      "piss","pissed",
+      "cock","cok","coq",
+      "dick","dik","dic","dck",
+      "penis","penis","phallus",
+      "pussy","pusi","pussi",
+      "vagina","vag","vagin",
+      "boob","boobs","boobie","boobies","tit","tits","titty","titties","bewbs",
+      "anus","rectum","butthole","butt",
+      "cum","jizz","spunk","semen",
+      "sex","sexx","seks",
+      "porn","pron","pr0n","xxx",
+      "nude","nudes","naked",
+      "erect","erection","boner",
+      "horny","horne","hornee",
+      "slut","sl00t","slt",
+      "whore","whor","hoar",
+      "hoe","thot",
+      "milf","dilf",
+      "blowjob","handjob","rimjob","footjob",
+      "masturbat","jerkoff","jackoff",
+      "orgy","orgi",
+      "fetish","kinky",
+      "rape","raped","raping","rapist",
+      // ── SLURS (racial, ethnic, gender, sexuality) ──
+      "nigga","nigger","nigg","nig",
+      "faggot","fagot","fag","fagg",
+      "kike","kyke",
+      "spic","spik","spick",
+      "chink","chinky",
+      "gook","gooks",
+      "wetback","wetbak",
+      "beaner","beanr",
+      "coon","coone",
+      "cracker","crakkr",
+      "honky","honkey",
+      "tranny","trannie",
+      "dyke","dike",
+      "retard","retarded","tard",
+      "cripple","crip",
+      "midget",
+      "gyp","gypsy",
+      "raghead","towelhead","sandnigger",
+      "zipperhead",
+      "jap","japs",
+      "paki","pakis",
+      "kraut","krauts",
+      "greaseball",
+      "wop","wops",
+      "mick","micks",
+      "polack","polak",
+      "jungle bunny",
+      "porch monkey",
+      "slope","sloped",
+      "squaw",
+      "redskin",
+      "injun",
+      // ── VIOLENCE / HATE ──
+      "kill","killing","killer",
+      "murder","murderer",
+      "suicide","kys",
+      "hate","hater",
+      "nazi","nazi",
+      "hitler","hitleer",
+      "jihad",
+      "terrorist","terror",
+      "genocide",
+      "lynch","lynching",
+      // ── IMPERSONATION ──
+      "admin","administrator",
+      "moderator","mod",
+      "support",
+      "sweetpod","sweet_pod",
+      "official","offical",
+      "staff","team",
+      "owner","founder",
+    ];
+
+    function isUsernameBanned(raw){
+      const normalised = normaliseLeet(raw);
+      // Check normalised version against every banned word
+      return BANNED_WORDS.some(word => {
+        const normWord = normaliseLeet(word);
+        return normalised.includes(normWord);
+      });
+    }
+
+    // ── USERNAME REGISTRY HELPERS ──
+    function getRegistry(){ try { return JSON.parse(localStorage.getItem(USERNAME_REG_KEY)) || {}; } catch(e){ return {}; } }
+    function saveRegistry(reg){ localStorage.setItem(USERNAME_REG_KEY, JSON.stringify(reg)); }
+    function isUsernameTaken(normalised){
+      const reg = getRegistry();
+      const current = localStorage.getItem(PROFILE_KEY);
+      const currentHandle = current ? (JSON.parse(current).username||"").toLowerCase() : null;
+      // Allow if it's the current user's own handle (for edit)
+      return reg[normalised] && normalised !== currentHandle;
+    }
+    function registerUsername(handle, display, avatar){
+      const reg = getRegistry();
+      // Release old handle if changing
+      const current = localStorage.getItem(PROFILE_KEY);
+      if(current){
+        try { const old = JSON.parse(current); if(old.username && old.username.toLowerCase() !== handle.toLowerCase()) delete reg[old.username.toLowerCase()]; } catch(e){}
+      }
+      reg[handle.toLowerCase()] = { display, avatar, createdAt: Date.now() };
+      saveRegistry(reg);
+    }
+    function lookupUsername(handle){
+      const reg = getRegistry();
+      return reg[handle.toLowerCase()] || null;
+    }
+
+    // ── RETURN USER RECOGNITION ──
+    // When the modal opens with no current profile, check if the typed username
+    // matches a registry entry and offer to sign back in.
+    function checkReturnUser(){
+      const raw = document.getElementById("pUsername").value.trim().replace(/^@/,"").toLowerCase();
+      if(!raw || raw.length < 3) { hideReturnPanel(); return; }
+      const currentProfile = localStorage.getItem(PROFILE_KEY);
+      if(currentProfile) return; // already logged in
+      const found = lookupUsername("@"+raw);
+      if(found){
+        document.getElementById("returnAvatarDisplay").textContent = found.avatar;
+        document.getElementById("returnDisplayName").textContent   = found.display;
+        document.getElementById("returnHandle").textContent        = "@"+raw;
+        document.getElementById("returnUserPanel").style.display   = "block";
+      } else {
+        hideReturnPanel();
+      }
+    }
+    function hideReturnPanel(){ document.getElementById("returnUserPanel").style.display = "none"; }
+    function signBackIn(){
+      const handle = document.getElementById("returnHandle").textContent; // e.g. "@podhunter"
+      const found  = lookupUsername(handle);
+      if(!found) return;
+      const profile = { username: handle, display: found.display, avatar: found.avatar };
+      localStorage.setItem(PROFILE_KEY, JSON.stringify(profile));
+      renderProfile(profile);
+      closeProfileModal();
+    }
+    function dismissReturnUser(){
+      hideReturnPanel();
+      document.getElementById("pUsername").value = "";
+      document.getElementById("pUsername").focus();
+    }
+
+    // ── INPUT SANITISATION ──
+    function sanitise(str){
+      // Strip HTML tags and trim whitespace
+      return str.replace(/<[^>]*>/g,"").replace(/[<>&"'`]/g,"").trim();
+    }
+
+    // ── CLIENT-SIDE RATE LIMITER ──
+    const _rateLimits = {};
+    function rateLimit(key, maxCalls, windowMs){
+      const now = Date.now();
+      if(!_rateLimits[key]) _rateLimits[key] = [];
+      _rateLimits[key] = _rateLimits[key].filter(t => now - t < windowMs);
+      if(_rateLimits[key].length >= maxCalls) return false;
+      _rateLimits[key].push(now);
+      return true;
+    }
+
+    function validateUsername(raw){
+      const name = raw.replace(/^@?/,"").trim();
+      if(!name) return { ok:false, msg:"Please enter a username." };
+      if(name.length < 3) return { ok:false, msg:"Username must be at least 3 characters." };
+      if(!/^[a-zA-Z0-9_.\-]+$/.test(name)) return { ok:false, msg:"Usernames can only contain letters, numbers, underscores, hyphens, and dots." };
+      if(isUsernameBanned(name)) return { ok:false, msg:"That username isn't allowed. Please choose a different one." };
+      const handle = "@"+name;
+      if(isUsernameTaken(handle.toLowerCase())) return { ok:false, msg:`@${name} is already taken. Please choose a different username.` };
+      return { ok:true, username:handle };
+    }
+
+    function editProfile(){
+      const saved = localStorage.getItem(PROFILE_KEY);
+      if(saved){ try {
+        const p = JSON.parse(saved);
+        document.getElementById("pUsername").value = p.username.replace(/^@/,"");
+        document.getElementById("pDisplay").value = p.display;
+        selectedAvatar = p.avatar;
+        // Update avatar grid selection
+        document.querySelectorAll(".avatar-option").forEach(a => {
+          const isSelected = a.dataset.avatar === selectedAvatar;
+          a.style.borderColor = isSelected ? "var(--periwinkle)" : "transparent";
+          a.style.transform = isSelected ? "scale(1.15)" : "scale(1)";
+        });
+        const preview = document.getElementById("avatarPreview");
+        if(preview) preview.textContent = selectedAvatar;
+      } catch(e){} }
+      document.getElementById("profileView").classList.add("hidden");
+      document.getElementById("profileForm").classList.remove("hidden");
+    }
+
+    // ── SUPABASE ──
+    const SB_URL  = "https://divmrrmxivojfqaayxlg.supabase.co";
+    const SB_KEY  = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRpdm1ycm14aXZvamZxYWF5eGxnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzkyMTcyNzUsImV4cCI6MjA5NDc5MzI3NX0.toZjJkgoC_DVwmjOFq2KxnK_2Dh7Z01XDU0fRJBoBFc";
+    const SB_HDR  = { "apikey": SB_KEY, "Authorization": "Bearer " + SB_KEY, "Content-Type": "application/json" };
+
+    async function sbGet(table, query="") {
+      try {
+        const r = await fetch(`${SB_URL}/rest/v1/${table}?${query}`, { headers: SB_HDR });
+        return r.ok ? await r.json() : [];
+      } catch(e) { return []; }
+    }
+    async function sbPost(table, body, prefer="return=minimal") {
+      try {
+        const r = await fetch(`${SB_URL}/rest/v1/${table}`, {
+          method: "POST", headers: { ...SB_HDR, "Prefer": prefer },
+          body: JSON.stringify(body)
+        });
+        return r.ok;
+      } catch(e) { return false; }
+    }
+    async function sbPatch(table, query, body) {
+      try {
+        const r = await fetch(`${SB_URL}/rest/v1/${table}?${query}`, {
+          method: "PATCH", headers: SB_HDR, body: JSON.stringify(body)
+        });
+        return r.ok;
+      } catch(e) { return false; }
+    }
+    async function sbDelete(table, query) {
+      try {
+        const r = await fetch(`${SB_URL}/rest/v1/${table}?${query}`, {
+          method: "DELETE", headers: SB_HDR
+        });
+        return r.ok;
+      } catch(e) { return false; }
+    }
+
+    // Profile upsert — called on every signup/edit
+    async function dbUpsertProfile(username, display, avatar) {
+      return sbPost("profiles", { username, display, avatar }, "resolution=merge-duplicates,return=minimal");
+    }
+    // Search profiles by username or display name
+    async function dbSearchProfiles(q) {
+      const enc = encodeURIComponent(q.toLowerCase());
+      return sbGet("profiles", `or=(username.ilike.*${enc}*,display.ilike.*${enc}*)&select=username,display,avatar&limit=20`);
+    }
+    async function dbGetAllProfiles() {
+      return sbGet("profiles", "select=username,display,avatar&order=created_at.desc");
+    }
+    // Loops
+    async function dbGetAllLoops() {
+      const rows = await sbGet("loops", "select=*&order=created_at.desc");
+      return rows.map(l => ({ ...l, podcasts: Array.isArray(l.podcasts) ? l.podcasts : [] }));
+    }
+    async function dbCreateLoop(loop) {
+      return sbPost("loops", {
+        id: loop.id, name: loop.name, bio: loop.bio, category: loop.category,
+        gradient: loop.gradient, podcasts: loop.podcasts,
+        username: loop.username, display: loop.display, avatar: loop.avatar, followers: 0
+      });
+    }
+    async function dbDeleteLoop(id) {
+      return sbDelete("loops", `id=eq.${encodeURIComponent(id)}`);
+    }
+    // Loop follows
+    async function dbGetMyLoopFollows(username) {
+      const rows = await sbGet("loop_follows", `username=eq.${encodeURIComponent(username)}&select=loop_id`);
+      return rows.map(r => r.loop_id);
+    }
+    async function dbToggleLoopFollow(username, loop_id, isFollowing) {
+      if (isFollowing) {
+        await sbDelete("loop_follows", `username=eq.${encodeURIComponent(username)}&loop_id=eq.${encodeURIComponent(loop_id)}`);
+        const rows = await sbGet("loops", `id=eq.${encodeURIComponent(loop_id)}&select=followers`);
+        if (rows[0]) sbPatch("loops", `id=eq.${encodeURIComponent(loop_id)}`, { followers: Math.max(0, (rows[0].followers||0) - 1) });
+      } else {
+        await sbPost("loop_follows", { username, loop_id }, "resolution=ignore-duplicates,return=minimal");
+        const rows = await sbGet("loops", `id=eq.${encodeURIComponent(loop_id)}&select=followers`);
+        if (rows[0]) sbPatch("loops", `id=eq.${encodeURIComponent(loop_id)}`, { followers: (rows[0].followers||0) + 1 });
+      }
+    }
+    // User follows
+    async function dbGetMyUserFollows(follower) {
+      const rows = await sbGet("user_follows", `follower=eq.${encodeURIComponent(follower)}&select=following`);
+      return rows.map(r => r.following);
+    }
+    async function dbToggleUserFollow(follower, following, isFollowing) {
+      if (isFollowing) return sbDelete("user_follows", `follower=eq.${encodeURIComponent(follower)}&following=eq.${encodeURIComponent(following)}`);
+      return sbPost("user_follows", { follower, following }, "resolution=ignore-duplicates,return=minimal");
+    }
+
+    async function saveProfile(){
+      // Rate limit: max 5 profile saves per 60 seconds
+      if(!rateLimit("saveProfile", 5, 60000)){
+        alert("You're doing that too fast. Please wait a moment and try again.");
+        return;
+      }
+      const rawUsername = sanitise(document.getElementById("pUsername").value.trim());
+      const display = sanitise(document.getElementById("pDisplay").value.trim());
+      if(!display){ alert("Please fill in your display name."); return; }
+      if(display.length > 42){ alert("Display name is too long."); return; }
+      const privacyCheck = document.getElementById("privacyCheck");
+      if(privacyCheck && !privacyCheck.checked){ alert("Please agree to the Privacy Policy and Terms of Service to continue."); return; }
+      const check = validateUsername(rawUsername);
+      if(!check.ok){ alert(check.msg); document.getElementById("pUsername").focus(); return; }
+      registerUsername(check.username, display, selectedAvatar);
+      const profile = { username: check.username, display, avatar: selectedAvatar };
+      localStorage.setItem(PROFILE_KEY, JSON.stringify(profile));
+      // Save to Supabase — this is what makes users findable by friends
+      await dbUpsertProfile(check.username, display, selectedAvatar);
+      renderProfile(profile);
+    }
+    function clearProfile(){
+      // Keep registry entry so username stays reserved for return sign-in
+      localStorage.removeItem(PROFILE_KEY);
+      location.reload();
+    }
+    function renderProfile(profile){
+      document.getElementById("profileForm").classList.add("hidden");
+      document.getElementById("profileView").classList.remove("hidden");
+      document.getElementById("pAvatarDisplay").textContent = profile.avatar;
+      document.getElementById("pDisplayDisplay").textContent = profile.display;
+      document.getElementById("pHandleDisplay").textContent = profile.username;
+      document.getElementById("navRight").innerHTML = `<button class="nav-profile-btn" onclick="openProfileModal()"><span>${profile.avatar}</span> ${profile.display}</button>`;
+    }
+    function openProfileModal(){
+      document.getElementById("profileModal").classList.remove("hidden");
+      const saved = localStorage.getItem(PROFILE_KEY);
+      if(saved){ try { renderProfile(JSON.parse(saved)); } catch(e){} }
+    }
+    function closeProfileModal(){ document.getElementById("profileModal").classList.add("hidden"); }
+    document.getElementById("profileModal").addEventListener("click", e => { if(e.target===document.getElementById("profileModal")) closeProfileModal(); });
+    (function(){ const s = localStorage.getItem(PROFILE_KEY); if(s){ try { const p=JSON.parse(s); document.getElementById("navRight").innerHTML=`<button class="nav-profile-btn" onclick="openProfileModal()"><span>${p.avatar}</span> ${p.display}</button>`; } catch(e){} } })();
+    // ── STARS BACKGROUND ──
+    (function(){
+      const canvas = document.getElementById("starsCanvas");
+      if(!canvas) return;
+      const count = 120;
+      for(let i=0;i<count;i++){
+        const star = document.createElement("div");
+        const size = Math.random()*2.5+0.5;
+        const x = Math.random()*100;
+        const y = Math.random()*100;
+        const delay = Math.random()*4;
+        const dur = Math.random()*3+2;
+        star.style.cssText=`position:absolute;left:${x}%;top:${y}%;width:${size}px;height:${size}px;border-radius:50%;background:#fff;opacity:${Math.random()*.7+.2};animation:starTwinkle ${dur}s ${delay}s ease-in-out infinite alternate;`;
+        canvas.appendChild(star);
+      }
+      if(!document.getElementById("starStyle")){
+        const s=document.createElement("style");
+        s.id="starStyle";
+        s.textContent=`@keyframes starTwinkle{from{opacity:.15;transform:scale(1)}to{opacity:.85;transform:scale(1.4)}}`;
+        document.head.appendChild(s);
+      }
+    })();
+
+    // ── BEDTIME SLIDER DATA ──
+    const bedtimePicks = [
+      { name:"Nothing Much Happens", creator:"Kathryn Nicolai", emoji:"🌙", gradient:"linear-gradient(135deg,#1a1060,#2d1b69,#3d2b8a)", desc:"Gentle, meandering stories designed to quiet the mind and help you sleep.", url:"https://open.spotify.com/search/Nothing%20Much%20Happens/podcasts" },
+      { name:"Sleep With Me", creator:"Drew Ackerman", emoji:"😴", gradient:"linear-gradient(135deg,#0d1a40,#1a2a5e,#253A82)", desc:"Boring bedtime stories told in a slow, meandering voice to put you to sleep.", url:"https://open.spotify.com/search/Sleep%20With%20Me/podcasts" },
+      { name:"Calm Masterclass", creator:"Calm", emoji:"🕯️", gradient:"linear-gradient(135deg,#1a1530,#2e1f5e,#4a3080)", desc:"Guided sleep meditations and calming exercises from world-renowned experts.", url:"https://open.spotify.com/search/Calm%20Masterclass/podcasts" },
+      { name:"Goodnight Stories for Rebel Girls", creator:"Rebel Girls", emoji:"🌟", gradient:"linear-gradient(135deg,#2a1040,#5a2080,#8a40b0)", desc:"Empowering bedtime stories about extraordinary women told in gentle, vivid detail.", url:"https://open.spotify.com/search/Goodnight%20Stories%20for%20Rebel%20Girls/podcasts" },
+      { name:"Dreamful", creator:"Leah Santa Cruz", emoji:"☁️", gradient:"linear-gradient(135deg,#0a1a3a,#152a5e,#1e3d8a)", desc:"Guided sleep stories and visualisations to ease anxiety and drift into rest.", url:"https://open.spotify.com/search/Dreamful/podcasts" },
+      { name:"Wind Down with Headspace", creator:"Headspace", emoji:"🌿", gradient:"linear-gradient(135deg,#0d2a1a,#153d28,#1e5538)", desc:"Short, science-backed wind-down exercises and sleep casts to close the day gently.", url:"https://open.spotify.com/search/Wind%20Down%20with%20Headspace/podcasts" },
+      { name:"Lore", creator:"Aaron Mahnke", emoji:"🕯️", gradient:"linear-gradient(135deg,#1a1010,#2d1515,#40201e)", desc:"Atmospheric true scary stories told slowly — perfect for drifting off to something eerie and calm.", url:"https://open.spotify.com/search/Lore/podcasts" },
+      { name:"Moonrise", creator:"Big Picture Learning", emoji:"🌕", gradient:"linear-gradient(135deg,#1a1a30,#282848,#353560)", desc:"A story-driven sleep podcast with original fiction read in a warm, unhurried voice.", url:"https://open.spotify.com/search/Moonrise/podcasts" },
+    ];
+
+    let sliderIdx = 0;
+    let sliderAuto;
+    const VISIBLE = window.innerWidth < 700 ? 1 : window.innerWidth < 1000 ? 2 : 3;
+
+    function buildSlider(){
+      const container = document.getElementById("bedtimeSlider");
+      const dotsEl = document.getElementById("sliderDots");
+      if(!container) return;
+      container.innerHTML = bedtimePicks.map((p,i) => `
+        <a href="${p.url}" target="_blank" rel="noopener noreferrer" class="bedtime-card" style="
+          flex:0 0 calc(${100/VISIBLE}% - ${(1.25*(VISIBLE-1)/VISIBLE)}rem);
+          min-width:0;
+          border-radius:18px;
+          overflow:hidden;
+          background:${p.gradient};
+          text-decoration:none;
+          color:#fff;
+          display:flex;
+          flex-direction:column;
+          transition:transform .2s,box-shadow .2s;
+          box-shadow:0 8px 32px rgba(0,0,0,.45);
+        " onmouseenter="this.style.transform='translateY(-4px)';this.style.boxShadow='0 16px 48px rgba(0,0,0,.6)'" onmouseleave="this.style.transform='translateY(0)';this.style.boxShadow='0 8px 32px rgba(0,0,0,.45)'">
+          <div style="height:120px;display:flex;align-items:center;justify-content:center;font-size:3rem;position:relative;">
+            ${p.emoji}
+            <div style="position:absolute;inset:0;background:rgba(0,0,0,.15);border-radius:18px 18px 0 0;"></div>
+          </div>
+          <div style="padding:1.1rem 1.25rem 1.4rem;flex:1;display:flex;flex-direction:column;gap:.4rem;">
+            <div style="font-size:.7rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.55);">Bedtime pick</div>
+            <div style="font-family:var(--font-display);font-size:1.05rem;font-weight:500;line-height:1.3;color:#fff;">${p.name}</div>
+            <div style="font-size:.78rem;color:rgba(255,255,255,.6);">${p.creator}</div>
+            <p style="font-size:.83rem;color:rgba(255,255,255,.75);line-height:1.55;flex:1;margin-top:.2rem;">${p.desc}</p>
+            <div style="display:inline-flex;align-items:center;gap:.4rem;font-size:.78rem;font-weight:600;color:rgba(255,255,255,.8);margin-top:.5rem;">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+              Listen on Spotify
+            </div>
+          </div>
+        </a>`).join("");
+
+      // Dots
+      const total = Math.ceil(bedtimePicks.length / VISIBLE);
+      dotsEl.innerHTML = Array.from({length:total},(_,i)=>`<button onclick="goSlide(${i})" style="width:${i===0?'20px':'8px'};height:8px;border-radius:99px;border:none;background:${i===0?'#AB9DFF':'rgba(255,255,255,.25)'};cursor:pointer;transition:all .3s;padding:0;" id="dot-${i}"></button>`).join("");
+      updateSliderView();
+      startAuto();
+    }
+
+    function updateSliderView(){
+      const container = document.getElementById("bedtimeSlider");
+      if(!container) return;
+      const cards = container.querySelectorAll(".bedtime-card");
+      cards.forEach((c,i)=>{
+        c.style.display = (i >= sliderIdx && i < sliderIdx+VISIBLE) ? "flex" : "none";
+      });
+      // Update dots
+      const total = Math.ceil(bedtimePicks.length / VISIBLE);
+      const dotIdx = Math.floor(sliderIdx / VISIBLE);
+      for(let i=0;i<total;i++){
+        const d=document.getElementById("dot-"+i);
+        if(d){ d.style.width=i===dotIdx?'20px':'8px'; d.style.background=i===dotIdx?'#AB9DFF':'rgba(255,255,255,.25)'; }
+      }
+    }
+
+    function slideNext(){
+      sliderIdx = (sliderIdx + VISIBLE) % bedtimePicks.length;
+      if(sliderIdx + VISIBLE > bedtimePicks.length) sliderIdx = 0;
+      updateSliderView();
+      resetAuto();
+    }
+    function slidePrev(){
+      sliderIdx = sliderIdx - VISIBLE;
+      if(sliderIdx < 0) sliderIdx = Math.floor((bedtimePicks.length-1)/VISIBLE)*VISIBLE;
+      updateSliderView();
+      resetAuto();
+    }
+    function goSlide(dotIdx){ sliderIdx=dotIdx*VISIBLE; updateSliderView(); resetAuto(); }
+    function startAuto(){ sliderAuto = setInterval(slideNext, 4500); }
+    function resetAuto(){ clearInterval(sliderAuto); startAuto(); }
+
+    // ── NIGHTTIME PODCASTS ──
+    const nightPodcasts = [
+      { name:"Sleep With Me", creator:"Drew Ackerman", emoji:"😴", gradient:"linear-gradient(135deg,#0d1a40,#1a2a5e)", desc:"The podcast that puts you to sleep — intentionally boring bedtime stories in a slow, rambling voice.", url:"https://open.spotify.com/search/Sleep%20With%20Me/podcasts", tag:"Sleep" },
+      { name:"Nothing Much Happens", creator:"Kathryn Nicolai", emoji:"🌙", gradient:"linear-gradient(135deg,#1a1060,#3d2b8a)", desc:"Short meditative stories set in calm, ordinary places. Designed to quiet an anxious mind.", url:"https://open.spotify.com/search/Nothing%20Much%20Happens/podcasts", tag:"Sleep Stories" },
+      { name:"Goodnight Stories for Rebel Girls", creator:"Rebel Girls", emoji:"🌟", gradient:"linear-gradient(135deg,#2a1040,#8a40b0)", desc:"Empowering bedtime stories about extraordinary women — great for kids and grown-ups alike.", url:"https://open.spotify.com/search/Goodnight%20Stories%20for%20Rebel%20Girls/podcasts", tag:"Bedtime Stories" },
+      { name:"Lore", creator:"Aaron Mahnke", emoji:"🕯️", gradient:"linear-gradient(135deg,#1a1010,#40201e)", desc:"Slow-paced, atmospheric folklore and ghost stories perfect for those who like creepy bedtime tales.", url:"https://open.spotify.com/search/Lore/podcasts", tag:"Dark Stories" },
+      { name:"Wind Down with Headspace", creator:"Headspace", emoji:"🌿", gradient:"linear-gradient(135deg,#0d2a1a,#1e5538)", desc:"Science-backed wind-down exercises and sleep casts to close the day gently and without stress.", url:"https://open.spotify.com/search/Wind%20Down%20with%20Headspace/podcasts", tag:"Wellness" },
+      { name:"Calm Masterclass", creator:"Calm", emoji:"✨", gradient:"linear-gradient(135deg,#1a1530,#4a3080)", desc:"Sleep meditations and calming exercises from experts in sleep science and mindfulness.", url:"https://open.spotify.com/search/Calm%20Masterclass/podcasts", tag:"Meditation" },
+      { name:"The Moth Radio Hour", creator:"The Moth", emoji:"🦋", gradient:"linear-gradient(135deg,#101830,#1e2e5a)", desc:"True personal stories told live, unscripted, and beautifully — ideal for winding down with great narrative.", url:"https://open.spotify.com/search/The%20Moth%20Radio%20Hour/podcasts", tag:"Stories" },
+      { name:"Dreamful", creator:"Leah Santa Cruz", emoji:"☁️", gradient:"linear-gradient(135deg,#0a1a3a,#1e3d8a)", desc:"Guided sleep stories and visualisations to ease anxiety and prepare the mind for rest.", url:"https://open.spotify.com/search/Dreamful/podcasts", tag:"Guided Sleep" },
+      { name:"Revisionist History", creator:"Malcolm Gladwell", emoji:"🌌", gradient:"linear-gradient(135deg,#0f0f2a,#1a1a45)", desc:"Slow, thoughtful re-examinations of history's overlooked events — perfect late-night listening.", url:"https://open.spotify.com/search/Revisionist%20History/podcasts", tag:"History" },
+      { name:"Radiolab", creator:"WNYC Studios", emoji:"🔭", gradient:"linear-gradient(135deg,#0d1a30,#152a50)", desc:"Beautifully produced science stories that are gentle enough to fall asleep to but fascinating enough to stay awake for.", url:"https://open.spotify.com/search/Radiolab/podcasts", tag:"Science" },
+      { name:"Casefile True Crime", creator:"Anonymous Host", emoji:"🌑", gradient:"linear-gradient(135deg,#100d1a,#1e1830)", desc:"Serious, methodical true crime told in a calm Australian voice — for those who like darker night listening.", url:"https://open.spotify.com/search/Casefile%20True%20Crime/podcasts", tag:"True Crime" },
+      { name:"Six Minutes", creator:"Gen-Z Media", emoji:"🌛", gradient:"linear-gradient(135deg,#1a0d30,#2d1a50)", desc:"A gripping mystery podcast for kids — perfect for keeping young ones engaged before sleep.", url:"https://open.spotify.com/search/Six%20Minutes/podcasts", tag:"Kids" },
+    ];
+
+    (function buildNightGrid(){
+      const grid = document.getElementById("nightGrid");
+      if(!grid) return;
+      grid.innerHTML = nightPodcasts.map(p=>`
+        <a href="${p.url}" target="_blank" rel="noopener noreferrer" style="
+          border-radius:16px;
+          overflow:hidden;
+          background:rgba(255,255,255,.05);
+          border:1px solid rgba(255,255,255,.1);
+          text-decoration:none;
+          color:#fff;
+          display:flex;
+          flex-direction:column;
+          transition:transform .2s,box-shadow .2s,background .2s;
+          backdrop-filter:blur(6px);
+        " onmouseenter="this.style.transform='translateY(-4px)';this.style.boxShadow='0 12px 40px rgba(0,0,0,.5)';this.style.background='rgba(255,255,255,.09)'" onmouseleave="this.style.transform='none';this.style.boxShadow='none';this.style.background='rgba(255,255,255,.05)'">
+          <div style="height:90px;background:${p.gradient};display:flex;align-items:center;justify-content:center;font-size:2.2rem;position:relative;">
+            ${p.emoji}
+          </div>
+          <div style="padding:.9rem 1.1rem 1.2rem;flex:1;display:flex;flex-direction:column;gap:.3rem;">
+            <span style="font-size:.68rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#AB9DFF;">${p.tag}</span>
+            <div style="font-family:var(--font-display);font-size:.98rem;font-weight:500;color:#fff;line-height:1.3;">${p.name}</div>
+            <div style="font-size:.75rem;color:rgba(255,255,255,.5);">${p.creator}</div>
+            <p style="font-size:.82rem;color:rgba(255,255,255,.65);line-height:1.55;flex:1;margin-top:.25rem;">${p.desc}</p>
+            <div style="display:inline-flex;align-items:center;gap:.35rem;font-size:.75rem;color:rgba(255,255,255,.5);margin-top:.5rem;">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+              Listen on Spotify
+            </div>
+          </div>
+        </a>`).join("");
+    })();
+
+    buildSlider();
+  </script>
+</body>
+</html>

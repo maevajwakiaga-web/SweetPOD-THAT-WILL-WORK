@@ -1,0 +1,1589 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Discover Podcasts - SweetPod</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+/* ═══════════════════════════════════════════════
+   SweetPod — Global Stylesheet
+   Palette: Intense Blue #88A2FF · Neon Green #E2FC87
+            Deep Blue #253A82 · Bright Pink #FFB2F7
+            Light Blue #C0E0FF · Intense Purple #AB9DFF
+   ═══════════════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@200;300;400;500;600&display=swap');
+
+/* ── TOKENS ───────────────────────────────────── */
+:root {
+  --periwinkle:   #88A2FF;
+  --neon:         #E2FC87;
+  --navy:         #253A82;
+  --pink:         #FFB2F7;
+  --sky:          #C0E0FF;
+  --purple:       #AB9DFF;
+
+  --bg:           #f5f6ff;
+  --surface:      #ffffff;
+  --card-bg:      #ffffff;
+  --border:       rgba(136,162,255,.18);
+  --muted:        #8891b2;
+  --text:         #1a1f3c;
+  --text-light:   #5c6387;
+
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body:    'Jost', system-ui, sans-serif;
+
+  --radius-sm:    10px;
+  --radius-md:    16px;
+  --radius-lg:    24px;
+  --radius-pill:  999px;
+
+  --shadow-sm:    0 2px 8px rgba(37,58,130,.08);
+  --shadow-md:    0 6px 24px rgba(37,58,130,.12);
+  --shadow-lg:    0 16px 48px rgba(37,58,130,.14);
+
+  --hero-gradient: linear-gradient(135deg,
+      rgba(192,224,255,.55) 0%,
+      rgba(227,252,135,.35) 40%,
+      rgba(171,157,255,.25) 70%,
+      rgba(255,178,247,.3) 100%);
+}
+
+/* ── RESET & BASE ─────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+
+/* ── NAVIGATION ───────────────────────────────── */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 0 2.5rem;
+  height: 60px;
+  background: rgba(255,255,255,.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: var(--navy);
+  text-decoration: none;
+  letter-spacing: -.01em;
+  flex-shrink: 0;
+}
+
+.logo-mark {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--periwinkle), var(--purple));
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.nav-links {
+  display: flex;
+  gap: .25rem;
+  margin-left: auto;
+}
+
+.nav-link {
+  font-family: var(--font-body);
+  font-size: .9rem;
+  font-weight: 400;
+  color: var(--text-light);
+  text-decoration: none;
+  padding: .4rem .85rem;
+  border-radius: var(--radius-pill);
+  transition: color .18s, background .18s;
+}
+.nav-link:hover    { color: var(--navy); background: rgba(136,162,255,.1); }
+.nav-link.active   { color: var(--navy); font-weight: 500; background: rgba(136,162,255,.12); }
+
+.nav-right { margin-left: .75rem; flex-shrink: 0; }
+
+.nav-profile-btn {
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+  padding: .4rem 1rem;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--border);
+  background: transparent;
+  font-family: var(--font-body);
+  font-size: .85rem;
+  color: var(--navy);
+  cursor: pointer;
+  transition: background .18s, border-color .18s, box-shadow .18s;
+  text-decoration: none;
+}
+.nav-profile-btn:hover {
+  background: rgba(136,162,255,.1);
+  border-color: var(--periwinkle);
+  box-shadow: 0 0 0 3px rgba(136,162,255,.15);
+}
+
+/* ── HERO ─────────────────────────────────────── */
+.hero {
+  background: var(--hero-gradient);
+  padding: 5rem 2rem 4.5rem;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 70% at 80% 30%, rgba(227,252,135,.2) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 60% at 20% 80%, rgba(171,157,255,.18) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.hero-inner {
+  max-width: 820px;
+  margin: 0 auto;
+  text-align: center;
+  position: relative;
+}
+
+.eyebrow {
+  display: inline-block;
+  font-size: .75rem;
+  font-weight: 500;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--navy);
+  background: rgba(255,255,255,.7);
+  border: 1px solid rgba(136,162,255,.3);
+  border-radius: var(--radius-pill);
+  padding: .35rem 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 5vw, 4rem);
+  font-weight: 400;
+  line-height: 1.18;
+  color: var(--navy);
+  margin-bottom: 1.25rem;
+  letter-spacing: -.02em;
+}
+
+.hero h1 em {
+  font-style: italic;
+  background: linear-gradient(135deg, var(--periwinkle) 0%, var(--purple) 50%, var(--neon) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.lede {
+  font-size: 1.05rem;
+  color: var(--text-light);
+  max-width: 580px;
+  margin: 0 auto 2.25rem;
+  line-height: 1.7;
+}
+
+.actions {
+  display: flex;
+  gap: .75rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* ── BUTTONS ──────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  padding: .65rem 1.6rem;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-body);
+  font-size: .9rem;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform .18s, box-shadow .18s, background .18s, border-color .18s;
+  border: none;
+  background: var(--navy);
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(37,58,130,.28);
+}
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(37,58,130,.32);
+  background: #1e2f6e;
+}
+.btn:active { transform: translateY(0); }
+
+.btn.secondary {
+  background: rgba(255,255,255,.85);
+  color: var(--navy);
+  border: 1.5px solid rgba(136,162,255,.35);
+  box-shadow: var(--shadow-sm);
+}
+.btn.secondary:hover {
+  background: rgba(255,255,255,1);
+  border-color: var(--periwinkle);
+  box-shadow: 0 6px 18px rgba(136,162,255,.2);
+}
+
+/* ── RAINBOW BAR ──────────────────────────────── */
+.rainbow-bar {
+  height: 4px;
+  background: linear-gradient(90deg, var(--periwinkle), var(--purple), var(--pink), var(--neon), var(--sky), var(--periwinkle));
+  background-size: 200% 100%;
+  animation: shimmer 4s linear infinite;
+}
+@keyframes shimmer { to { background-position: 200% 0; } }
+
+/* ── STATS BAR ────────────────────────────────── */
+.stats-bar {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0;
+  background: #fff;
+  border-bottom: 1px solid var(--border);
+}
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1.25rem 2rem;
+  border-right: 1px solid var(--border);
+  flex: 1;
+  min-width: 130px;
+}
+.stat-item:last-child { border-right: none; }
+.stat-number {
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  font-weight: 400;
+  color: var(--navy);
+  letter-spacing: -.02em;
+}
+.stat-label {
+  font-size: .75rem;
+  color: var(--muted);
+  margin-top: .15rem;
+  text-align: center;
+}
+
+/* ── LAYOUT ───────────────────────────────────── */
+.page { min-height: 100vh; }
+
+.section      { padding: 4rem 2rem; }
+.section.alt  { background: var(--bg); }
+.section.white { background: #fff; }
+
+.inner {
+  max-width: 1160px;
+  margin: 0 auto;
+}
+
+.section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+}
+.section-head .sub {
+  max-width: 380px;
+  color: var(--text-light);
+  font-size: .95rem;
+  text-align: right;
+}
+.section-head h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--navy);
+  letter-spacing: -.02em;
+}
+.section-head h2 em {
+  font-style: italic;
+  color: var(--periwinkle);
+}
+
+.label {
+  display: block;
+  font-size: .72rem;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: .4rem;
+}
+
+/* ── CARDS ────────────────────────────────────── */
+.card {
+  background: #fff;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  padding: 1.5rem;
+  transition: box-shadow .2s, transform .2s;
+}
+.card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+/* ── GRID LAYOUT ──────────────────────────────── */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.25rem;
+}
+
+/* ── FEATURE CARDS ────────────────────────────── */
+.feature-card { position: relative; overflow: hidden; }
+.feature-card .accent {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--periwinkle), var(--purple));
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+}
+.feature-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: var(--navy);
+  margin-bottom: .5rem;
+  margin-top: .25rem;
+}
+.feature-card p {
+  font-size: .9rem;
+  color: var(--text-light);
+  line-height: 1.65;
+}
+
+/* ── HOW IT WORKS / STEPS ─────────────────────── */
+.steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+.step {
+  background: #fff;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  padding: 1.75rem;
+  box-shadow: var(--shadow-sm);
+}
+.step-num {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--periwinkle), var(--purple));
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1rem;
+  box-shadow: 0 4px 12px rgba(136,162,255,.35);
+}
+.step h4 {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: var(--navy);
+  margin-bottom: .5rem;
+}
+.step p { font-size: .9rem; color: var(--text-light); line-height: 1.65; }
+
+/* ── CATEGORY CARDS ───────────────────────────── */
+.categories-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: .9rem;
+}
+.category-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .5rem;
+  padding: 1.25rem 1rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  text-decoration: none;
+  color: var(--navy);
+  transition: transform .18s, box-shadow .18s;
+  text-align: center;
+}
+.category-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+.category-icon { font-size: 1.75rem; }
+.category-card h4 {
+  font-family: var(--font-display);
+  font-size: .9rem;
+  font-weight: 500;
+  line-height: 1.25;
+}
+.category-card span {
+  font-size: .75rem;
+  color: var(--muted);
+}
+
+/* ── FEATURED STRIP ───────────────────────────── */
+.featured-strip {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  padding-bottom: .75rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+.featured-strip::-webkit-scrollbar { height: 4px; }
+.featured-strip::-webkit-scrollbar-track { background: transparent; }
+.featured-strip::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+.featured-pod {
+  flex-shrink: 0;
+  width: 160px;
+}
+.featured-cover {
+  width: 160px;
+  height: 160px;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow .18s, transform .18s;
+}
+.featured-pod:hover .featured-cover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+.featured-info {
+  padding: .65rem .25rem .25rem;
+}
+.featured-info h4 {
+  font-family: var(--font-display);
+  font-size: .88rem;
+  font-weight: 500;
+  color: var(--navy);
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.featured-info p {
+  font-size: .75rem;
+  color: var(--muted);
+  margin-top: .1rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── TESTIMONIALS ─────────────────────────────── */
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.25rem;
+}
+.testimonial-card {
+  background: #fff;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.testimonial-quote {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-style: italic;
+  color: var(--navy);
+  line-height: 1.6;
+  flex: 1;
+}
+.testimonial-author {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+}
+.t-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--sky), var(--purple));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+.t-name  { font-weight: 500; font-size: .88rem; color: var(--navy); }
+.t-handle { font-size: .78rem; color: var(--muted); }
+
+/* ── WAITLIST SECTION ─────────────────────────── */
+.waitlist-section {
+  background: linear-gradient(135deg,
+    rgba(37,58,130,1) 0%,
+    rgba(37,58,130,.95) 40%,
+    rgba(80,70,180,.9) 100%);
+  position: relative;
+  overflow: hidden;
+  padding: 5rem 2rem;
+}
+.waitlist-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 80% at 90% 20%, rgba(227,252,135,.12) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 70% at 10% 80%, rgba(171,157,255,.15) 0%, transparent 60%);
+  pointer-events: none;
+}
+.waitlist-inner {
+  max-width: 640px;
+  margin: 0 auto;
+  text-align: center;
+  position: relative;
+}
+.waitlist-section .eyebrow {
+  background: rgba(255,255,255,.12);
+  border-color: rgba(255,255,255,.2);
+  color: rgba(255,255,255,.85);
+}
+.waitlist-section h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  font-weight: 400;
+  color: #fff;
+  margin: 1rem 0 .75rem;
+  letter-spacing: -.02em;
+}
+.waitlist-section h2 em {
+  font-style: italic;
+  color: var(--neon);
+}
+.waitlist-section .lede { color: rgba(255,255,255,.7); }
+.waitlist-form {
+  display: flex;
+  gap: .6rem;
+  max-width: 460px;
+  margin: 0 auto 1.25rem;
+  flex-wrap: wrap;
+}
+.waitlist-input {
+  flex: 1;
+  min-width: 200px;
+  padding: .7rem 1.2rem;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid rgba(255,255,255,.25);
+  background: rgba(255,255,255,.1);
+  color: #fff;
+  font-family: var(--font-body);
+  font-size: .9rem;
+  outline: none;
+  transition: border-color .18s, background .18s;
+}
+.waitlist-input::placeholder { color: rgba(255,255,255,.45); }
+.waitlist-input:focus {
+  border-color: var(--neon);
+  background: rgba(255,255,255,.14);
+}
+.waitlist-btn {
+  padding: .7rem 1.6rem;
+  border-radius: var(--radius-pill);
+  border: none;
+  background: var(--neon);
+  color: var(--navy);
+  font-family: var(--font-body);
+  font-size: .9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform .18s, box-shadow .18s;
+  box-shadow: 0 4px 14px rgba(226,252,135,.3);
+}
+.waitlist-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(226,252,135,.4);
+}
+.waitlist-success {
+  display: none;
+  background: rgba(226,252,135,.15);
+  border: 1px solid rgba(226,252,135,.3);
+  color: var(--neon);
+  border-radius: var(--radius-md);
+  padding: .75rem 1.25rem;
+  font-size: .9rem;
+  margin-bottom: .75rem;
+}
+.waitlist-count {
+  font-size: .8rem;
+  color: rgba(255,255,255,.5);
+  margin-top: .5rem;
+}
+
+/* ── PODCAST GRID (DISCOVER) ──────────────────── */
+.podcast-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(268px, 1fr));
+  gap: 1.1rem;
+}
+
+/* ── PODCAST CARD ─────────────────────────────── */
+.pc-card {
+  background: #fff;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform .2s, box-shadow .2s;
+}
+.pc-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+/* Cover — clickable gradient art */
+.pc-cover {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  height: 148px;
+  padding: .85rem;
+  text-decoration: none;
+  overflow: hidden;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.pc-cover::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent 30%, rgba(0,0,0,.22) 100%);
+  pointer-events: none;
+  transition: opacity .2s;
+}
+.pc-card:hover .pc-cover::after { opacity: 1.5; }
+
+.pc-cover-icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -60%);
+  font-size: 2.8rem;
+  filter: drop-shadow(0 2px 6px rgba(0,0,0,.18));
+  transition: transform .2s;
+  pointer-events: none;
+  z-index: 1;
+}
+.pc-card:hover .pc-cover-icon { transform: translate(-50%, -65%) scale(1.08); }
+
+/* Play overlay that appears on hover */
+.pc-listen-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .3rem;
+  background: rgba(37,58,130,.42);
+  backdrop-filter: blur(2px);
+  color: #fff;
+  font-family: var(--font-body);
+  font-size: .78rem;
+  font-weight: 600;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  opacity: 0;
+  transition: opacity .2s;
+  z-index: 2;
+  border-radius: 0;
+}
+.pc-card:hover .pc-listen-overlay { opacity: 1; }
+
+/* Trending badge */
+.trending-badge {
+  position: absolute;
+  top: .65rem;
+  right: .65rem;
+  background: rgba(255,255,255,.88);
+  backdrop-filter: blur(6px);
+  border-radius: var(--radius-pill);
+  font-size: .68rem;
+  font-weight: 600;
+  color: var(--navy);
+  padding: .2rem .6rem;
+  z-index: 3;
+  letter-spacing: .02em;
+}
+
+/* Card body */
+.pc-body {
+  padding: 1rem 1.1rem 1.2rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.pc-cat { margin-bottom: .5rem; }
+.pc-cat-chip {
+  display: inline-block;
+  font-size: .7rem;
+  font-weight: 600;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--periwinkle);
+  background: rgba(136,162,255,.1);
+  border-radius: var(--radius-pill);
+  padding: .2rem .65rem;
+}
+.pc-name {
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-weight: 500;
+  color: var(--navy);
+  line-height: 1.3;
+  margin-bottom: .25rem;
+}
+.pc-creator {
+  font-size: .76rem;
+  color: var(--muted);
+  margin-bottom: .6rem;
+}
+.pc-desc {
+  font-size: .84rem;
+  color: var(--text-light);
+  line-height: 1.6;
+  flex: 1;
+  margin-bottom: 1rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.pc-actions {
+  display: flex;
+  gap: .5rem;
+  align-items: center;
+}
+.pc-btn-listen {
+  display: inline-flex;
+  align-items: center;
+  gap: .38rem;
+  padding: .45rem 1.05rem;
+  border-radius: var(--radius-pill);
+  background: var(--navy);
+  color: #fff;
+  font-family: var(--font-body);
+  font-size: .8rem;
+  font-weight: 500;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: background .15s, transform .15s, box-shadow .15s;
+  box-shadow: 0 3px 10px rgba(37,58,130,.22);
+}
+.pc-btn-listen:hover {
+  background: #1e2f6e;
+  transform: translateY(-1px);
+  box-shadow: 0 5px 14px rgba(37,58,130,.3);
+}
+.pc-btn-follow {
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+  padding: .43rem .95rem;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--navy);
+  font-family: var(--font-body);
+  font-size: .8rem;
+  font-weight: 500;
+  border: 1.5px solid rgba(136,162,255,.35);
+  cursor: pointer;
+  transition: background .15s, border-color .15s, color .15s;
+}
+.pc-btn-follow:hover {
+  background: rgba(136,162,255,.1);
+  border-color: var(--periwinkle);
+}
+.pc-btn-follow.is-following {
+  background: rgba(226,252,135,.25);
+  border-color: rgba(136,162,255,.3);
+  color: #2a5a28;
+}
+.pc-btn-follow.is-following:hover {
+  background: rgba(255,178,247,.2);
+  border-color: var(--pink);
+  color: var(--navy);
+}
+
+/* Legacy aliases (in case other pages use old class names) */
+.podcast-card { background:#fff; border-radius:var(--radius-md); border:1px solid var(--border); box-shadow:var(--shadow-sm); overflow:hidden; }
+.pod-btn { display:inline-flex; align-items:center; gap:.35rem; padding:.38rem .85rem; border-radius:var(--radius-pill); font-size:.78rem; font-family:var(--font-body); font-weight:500; text-decoration:none; cursor:pointer; border:none; transition:background .15s; }
+.pod-btn.primary { background:var(--navy); color:#fff; }
+.pod-btn.ghost { background:rgba(136,162,255,.1); color:var(--navy); border:1px solid rgba(136,162,255,.25); }
+
+/* ── TOOLBAR (SEARCH + PILLS) ─────────────────── */
+.toolbar {
+  margin-bottom: 1.5rem;
+}
+.search {
+  width: 100%;
+  padding: .65rem 1.25rem;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--border);
+  background: #fff;
+  font-family: var(--font-body);
+  font-size: .9rem;
+  color: var(--text);
+  outline: none;
+  margin-bottom: 1rem;
+  transition: border-color .18s, box-shadow .18s;
+  box-shadow: var(--shadow-sm);
+}
+.search:focus {
+  border-color: var(--periwinkle);
+  box-shadow: 0 0 0 3px rgba(136,162,255,.15);
+}
+.search::placeholder { color: var(--muted); }
+
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+}
+.pill {
+  padding: .38rem .9rem;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--border);
+  background: #fff;
+  font-family: var(--font-body);
+  font-size: .8rem;
+  color: var(--text-light);
+  cursor: pointer;
+  transition: background .15s, border-color .15s, color .15s;
+  white-space: nowrap;
+}
+.pill:hover { background: rgba(136,162,255,.08); border-color: var(--periwinkle); color: var(--navy); }
+.pill.active { background: var(--navy); border-color: var(--navy); color: #fff; }
+
+.empty {
+  text-align: center;
+  color: var(--muted);
+  padding: 3rem 0;
+  font-size: .95rem;
+}
+.hidden { display: none !important; }
+
+/* ── PODS PAGE ────────────────────────────────── */
+.pods-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.25rem;
+}
+.pod-card {
+  background: #fff;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform .18s, box-shadow .18s;
+}
+.pod-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+.pod-cover {
+  height: 110px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3rem;
+}
+.pod-body { padding: 1.1rem 1.25rem 1.35rem; flex: 1; display: flex; flex-direction: column; }
+.pod-title {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: var(--navy);
+  line-height: 1.3;
+  margin-bottom: .25rem;
+}
+.pod-by { font-size: .78rem; color: var(--muted); margin-bottom: .6rem; }
+.pod-desc { font-size: .85rem; color: var(--text-light); line-height: 1.6; flex: 1; margin-bottom: .9rem; }
+.pod-meta { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .5rem; }
+.pod-tag {
+  font-size: .72rem;
+  font-weight: 500;
+  letter-spacing: .05em;
+  padding: .2rem .6rem;
+  border-radius: var(--radius-pill);
+  background: rgba(136,162,255,.12);
+  color: var(--navy);
+}
+
+/* ── FORM ELEMENTS ────────────────────────────── */
+.form-card { background: #fff; }
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: .4rem;
+  margin-bottom: 1rem;
+}
+.field label {
+  font-size: .82rem;
+  font-weight: 500;
+  color: var(--text-light);
+  letter-spacing: .02em;
+}
+.field input,
+.field textarea,
+.field select {
+  padding: .6rem 1rem;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border);
+  font-family: var(--font-body);
+  font-size: .9rem;
+  color: var(--text);
+  background: #fff;
+  outline: none;
+  transition: border-color .18s, box-shadow .18s;
+}
+.field input:focus,
+.field textarea:focus,
+.field select:focus {
+  border-color: var(--periwinkle);
+  box-shadow: 0 0 0 3px rgba(136,162,255,.12);
+}
+.field textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+.field input::placeholder,
+.field textarea::placeholder { color: var(--muted); }
+
+/* ── PROFILE BANNER ───────────────────────────── */
+.profile-banner {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  background: linear-gradient(135deg, rgba(136,162,255,.12), rgba(171,157,255,.1));
+  border: 1px solid rgba(136,162,255,.2);
+  border-radius: var(--radius-md);
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1.75rem;
+  flex-wrap: wrap;
+}
+.profile-banner-avatar {
+  font-size: 2.5rem;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--sky), var(--purple));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.profile-banner-info { flex: 1; min-width: 140px; }
+.profile-banner-info h3 {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 400;
+  color: var(--navy);
+}
+.profile-banner-info p { font-size: .85rem; color: var(--muted); }
+.profile-banner-actions { margin-left: auto; }
+
+/* ── MODAL ────────────────────────────────────── */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(26,31,60,.45);
+  backdrop-filter: blur(6px);
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+.modal {
+  background: #fff;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  padding: 2rem 2.25rem;
+  max-width: 460px;
+  width: 100%;
+  position: relative;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+.modal h3 {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 400;
+  color: var(--navy);
+  margin-bottom: .5rem;
+}
+.modal p { font-size: .9rem; color: var(--text-light); margin-bottom: 1.5rem; }
+.modal-close {
+  position: absolute;
+  top: 1rem;
+  right: 1.25rem;
+  font-size: 1.5rem;
+  line-height: 1;
+  border: none;
+  background: none;
+  cursor: pointer;
+  color: var(--muted);
+  transition: color .15s;
+}
+.modal-close:hover { color: var(--navy); }
+.modal-avatar-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin-top: .3rem;
+}
+
+/* ── FOOTER ───────────────────────────────────── */
+.footer {
+  text-align: center;
+  font-size: .82rem;
+  color: var(--muted);
+  padding: 2rem;
+  border-top: 1px solid var(--border);
+  background: #fff;
+}
+.footer a {
+  color: var(--periwinkle);
+  text-decoration: none;
+  transition: color .15s;
+}
+.footer a:hover { color: var(--navy); }
+
+/* ── QUIZ PAGE ────────────────────────────────── */
+.quiz-card {
+  background: #fff;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-md);
+  padding: 2.5rem;
+  max-width: 640px;
+  margin: 0 auto;
+}
+.quiz-progress {
+  display: flex;
+  gap: .4rem;
+  margin-bottom: 2rem;
+}
+.quiz-dot {
+  height: 4px;
+  flex: 1;
+  border-radius: 4px;
+  background: var(--border);
+  transition: background .25s;
+}
+.quiz-dot.done { background: var(--periwinkle); }
+.quiz-dot.active { background: linear-gradient(90deg, var(--periwinkle), var(--purple)); }
+.quiz-q {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 400;
+  color: var(--navy);
+  margin-bottom: 1.5rem;
+  line-height: 1.35;
+}
+.quiz-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: .75rem;
+}
+.quiz-option {
+  padding: 1rem 1.1rem;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--border);
+  background: #fff;
+  font-family: var(--font-body);
+  font-size: .9rem;
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color .15s, background .15s, transform .15s;
+  text-align: left;
+  line-height: 1.4;
+}
+.quiz-option:hover { border-color: var(--periwinkle); background: rgba(136,162,255,.06); transform: translateY(-1px); }
+.quiz-option.selected { border-color: var(--periwinkle); background: rgba(136,162,255,.12); color: var(--navy); font-weight: 500; }
+.quiz-result {
+  text-align: center;
+  padding: 1rem 0;
+}
+.quiz-result-icon { font-size: 3.5rem; margin-bottom: 1rem; }
+.quiz-result h3 {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 400;
+  color: var(--navy);
+  margin-bottom: .5rem;
+}
+.quiz-result p { color: var(--text-light); font-size: .95rem; margin-bottom: 1.5rem; }
+.quiz-recs h4 {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  color: var(--navy);
+  margin-bottom: .75rem;
+  text-align: left;
+}
+.quiz-rec-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  padding: .4rem .9rem;
+  border-radius: var(--radius-pill);
+  background: rgba(136,162,255,.1);
+  border: 1px solid rgba(136,162,255,.2);
+  font-size: .82rem;
+  color: var(--navy);
+  margin: .25rem;
+}
+
+/* ── RESPONSIVE ───────────────────────────────── */
+@media (max-width: 700px) {
+  .nav { padding: 0 1.25rem; }
+  .nav-links .nav-link { padding: .35rem .55rem; font-size: .82rem; }
+  .hero { padding: 3.5rem 1.25rem 3rem; }
+  .section { padding: 2.5rem 1.25rem; }
+  .section-head { flex-direction: column; align-items: flex-start; }
+  .section-head .sub { text-align: left; }
+  .stat-item { padding: 1rem; min-width: 90px; }
+  .categories-grid { grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); }
+  .quiz-options { grid-template-columns: 1fr; }
+  .waitlist-form { flex-direction: column; }
+  .waitlist-input, .waitlist-btn { width: 100%; }
+  .modal { padding: 1.5rem; }
+}
+
+  </style>
+  <style>
+    .trending-strip { display:flex; gap:1rem; overflow-x:auto; padding-bottom:.5rem; scrollbar-width:none; }
+    .trending-strip::-webkit-scrollbar { display:none; }
+    .trending-chip { display:flex; align-items:center; gap:.6rem; padding:.5rem 1rem; background:var(--card-bg,#fff); border:1px solid var(--border,#e0e0e0); border-radius:99px; white-space:nowrap; font-size:.85rem; cursor:pointer; transition:background .15s; flex-shrink:0; }
+    .trending-chip:hover { background:rgba(37,58,130,.06); }
+    .trending-chip .chip-icon { font-size:1.1rem; }
+    .section-divider { border:none; border-top:1px solid var(--border,#eee); margin:2rem 0; }
+    .discover-tabs { display:flex; gap:.5rem; flex-wrap:wrap; margin-bottom:1.5rem; }
+    .discover-tab { padding:.45rem 1.1rem; border-radius:99px; border:1px solid var(--border,#ddd); background:transparent; font-family:var(--font-body,sans-serif); font-size:.88rem; cursor:pointer; transition:all .15s; }
+    .discover-tab.active { background:var(--navy,#253A82); color:#fff; border-color:transparent; }
+  </style>
+</head>
+<body>
+  <div style="background:linear-gradient(90deg,#253A82,#88A2FF,#AB9DFF);text-align:center;padding:.55rem 1rem;font-family:var(--font-body);font-size:.82rem;color:#fff;letter-spacing:.04em;">
+    ✦ SweetPod Club — exclusive features coming soon
+  </div>
+  <nav class="nav">
+    <a class="logo" href="index.html"><svg width="32" height="32" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" style="display:inline-block;vertical-align:middle;flex-shrink:0;margin-right:2px"><path d="M4,46 C4,22 16,4 40,4 C54,4 58,16 58,36 C58,52 50,60 36,60 C16,60 4,56 4,46Z" fill="#C0E0FF"/><path d="M96,46 C96,22 84,4 60,4 C46,4 42,16 42,36 C42,52 50,60 64,60 C84,60 96,56 96,46Z" fill="#AB9DFF"/><path d="M4,54 C4,78 16,96 40,96 C54,96 58,84 58,64 C58,48 50,40 36,40 C16,40 4,44 4,54Z" fill="#E3FC87"/><circle cx="69" cy="69" r="27" fill="#253A82"/></svg> SweetPod</a>
+    <div class="nav-links"><a class="nav-link" href="index.html">Home</a><a class="nav-link active" href="discover.html">Discover</a><a class="nav-link" href="pods.html">Loops</a><a class="nav-link" href="quiz.html">Quiz</a><a class="nav-link" href="profile.html">My Profile</a></div>
+    <div class="nav-right" id="navRight"><button class="nav-profile-btn" onclick="window.location='index.html'">Sign in / Profile</button></div>
+  </nav>
+
+  <main class="page">
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="eyebrow">Podcast discovery feed</div>
+        <h1>Find podcasts for <em>your current vibe</em></h1>
+        <p class="lede">Browse 130+ thoughtfully curated podcasts across 25 genres — for every mood, age, and internet culture. Follow your favorites and open shows on Spotify, Apple Podcasts, or the web.</p>
+      </div>
+    </section>
+
+    <div class="rainbow-bar"></div>
+
+  <section class="section white">
+      <div class="inner">
+
+        <!-- Trending row -->
+        <div style="margin-bottom:1.75rem;">
+          <div class="label" style="margin-bottom:.75rem;">🔥 Trending now</div>
+          <div class="trending-strip" id="trendingStrip"></div>
+        </div>
+
+        <!-- View toggle -->
+        <div class="discover-tabs" id="discoverTabs">
+          <button class="discover-tab active" data-view="podcasts" onclick="setView('podcasts',this)">🎙️ Podcasts</button>
+          
+        </div>
+
+        <!-- Podcast view -->
+        <div id="podcastView">
+          <div class="toolbar">
+            <input class="search" id="searchInput" type="search" placeholder="Search shows, creators, topics..." oninput="renderPodcasts()">
+            <div class="pills" id="pillRow">
+              <button class="pill active" data-category="all" onclick="setCategory(this)">All</button>
+              <button class="pill" data-category="Business" onclick="setCategory(this)">💼 Business</button>
+              <button class="pill" data-category="Comedy" onclick="setCategory(this)">😂 Comedy</button>
+              <button class="pill" data-category="Lifestyle" onclick="setCategory(this)">✨ Lifestyle</button>
+              <button class="pill" data-category="Storytelling" onclick="setCategory(this)">📖 Storytelling</button>
+              <button class="pill" data-category="Education" onclick="setCategory(this)">🧠 Education</button>
+              <button class="pill" data-category="True Crime" onclick="setCategory(this)">🔍 True Crime</button>
+              <button class="pill" data-category="Wellness" onclick="setCategory(this)">🌿 Wellness</button>
+              <button class="pill" data-category="Technology" onclick="setCategory(this)">⚡ Technology</button>
+              <button class="pill" data-category="Science" onclick="setCategory(this)">🔬 Science</button>
+              <button class="pill" data-category="Society" onclick="setCategory(this)">🌍 Society</button>
+              <button class="pill" data-category="History" onclick="setCategory(this)">🏛️ History</button>
+              <button class="pill" data-category="Sports" onclick="setCategory(this)">🏆 Sports</button>
+              <button class="pill" data-category="Politics" onclick="setCategory(this)">🗳️ Politics</button>
+              <button class="pill" data-category="News" onclick="setCategory(this)">📰 News</button>
+              <button class="pill" data-category="Self Improvement" onclick="setCategory(this)">🚀 Self Improvement</button>
+              <button class="pill" data-category="Celebrity" onclick="setCategory(this)">⭐ Celebrity</button>
+              <button class="pill" data-category="Pop Culture" onclick="setCategory(this)">🎬 Pop Culture</button>
+              <button class="pill" data-category="Relationships" onclick="setCategory(this)">💕 Relationships</button>
+              <button class="pill" data-category="Finance" onclick="setCategory(this)">💰 Finance</button>
+              <button class="pill" data-category="Philosophy" onclick="setCategory(this)">🤔 Philosophy</button>
+              <button class="pill" data-category="Gaming" onclick="setCategory(this)">🎮 Gaming</button>
+              <button class="pill" data-category="Books" onclick="setCategory(this)">📚 Books</button>
+              <button class="pill" data-category="Parenting" onclick="setCategory(this)">👨‍👩‍👧 Parenting</button>
+              <button class="pill" data-category="Kids & Family" onclick="setCategory(this)">👶 Kids & Family</button>
+              <button class="pill" data-category="Fashion" onclick="setCategory(this)">👗 Fashion</button>
+              <button class="pill" data-category="Motivation" onclick="setCategory(this)">💥 Motivation</button>
+            </div>
+          </div>
+          <div class="podcast-grid" id="podcastGrid"></div>
+          <p class="empty hidden" id="emptyState">No podcasts match that search yet.</p>
+        </div>
+
+
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">© 2026 SweetPod · Podcast discovery feed · <a href="index.html">Home</a></footer>
+
+  <script>
+    // ─── PODCAST LIBRARY ──────────────────────────────────────────────────────
+    const podcasts = [
+
+      // ── BUSINESS ──
+      { id:"p1", name:"How I Built This", creator:"Guy Raz · NPR", category:"Business", description:"Founder stories for ambitious listeners who like motivation with real-world texture.", url:"https://open.spotify.com/search/How%20I%20Built%20This/podcasts", tags:"startup founder business motivation", gradient:"linear-gradient(135deg,#E3FC87,#88A2FF)", trending:true },
+      { id:"p2", name:"Acquired", creator:"Ben Gilbert & David Rosenthal", category:"Business", description:"Long-form deep dives into the biggest companies in the world and how they got there.", url:"https://open.spotify.com/search/Acquired/podcasts", tags:"business companies acquired strategy", gradient:"linear-gradient(135deg,#253A82,#E3FC87)" },
+      { id:"p3", name:"Masters of Scale", creator:"Reid Hoffman", category:"Business", description:"LinkedIn founder Reid Hoffman interviews world-class leaders about unconventional growth theories.", url:"https://open.spotify.com/search/Masters%20of%20Scale/podcasts", tags:"startup scale founder leadership", gradient:"linear-gradient(135deg,#88A2FF,#E3FC87)" },
+      { id:"p4", name:"The Tim Ferriss Show", creator:"Tim Ferriss", category:"Business", description:"World-class performers share tactics, tools, and routines you can use in your own life.", url:"https://open.spotify.com/search/The%20Tim%20Ferriss%20Show/podcasts", tags:"productivity tools habits business", gradient:"linear-gradient(135deg,#E3FC87,#253A82)" },
+      { id:"p5", name:"My First Million", creator:"Shaan Puri & Sam Parr", category:"Business", description:"Brainstorming million-dollar business ideas, analyzing trends, and talking to self-made founders.", url:"https://open.spotify.com/search/My%20First%20Million/podcasts", tags:"startup ideas business million revenue", gradient:"linear-gradient(135deg,#FFB2F7,#E3FC87)", trending:true },
+      { id:"p6", name:"All-In Podcast", creator:"Chamath, Sacks, Friedberg & Palihapitiya", category:"Business", description:"Four close friends debate tech, geopolitics, economy, and media with zero filter.", url:"https://open.spotify.com/search/All-In%20Podcast/podcasts", tags:"tech venture capital investing economy debate", gradient:"linear-gradient(135deg,#253A82,#88A2FF)" },
+      { id:"p7", name:"The Diary Of A CEO", creator:"Steven Bartlett", category:"Business", description:"Raw, deeply personal conversations with the world's most successful people about what it actually takes.", url:"https://open.spotify.com/search/The%20Diary%20Of%20A%20CEO/podcasts", tags:"ceo success founder motivation business", gradient:"linear-gradient(135deg,#15182f,#AB9DFF)", trending:true },
+      { id:"p8", name:"Planet Money", creator:"NPR", category:"Business", description:"The economy explained through unexpected stories, surprising guests, and accessible reporting.", url:"https://open.spotify.com/search/Planet%20Money/podcasts", tags:"economy money business npr finance", gradient:"linear-gradient(135deg,#E3FC87,#C0E0FF)" },
+      { id:"p9", name:"WorkLife with Adam Grant", creator:"TED", category:"Business", description:"Organizational psychologist Adam Grant explores the surprising science of making work not suck.", url:"https://open.spotify.com/search/WorkLife%20with%20Adam%20Grant/podcasts", tags:"work culture psychology leadership business", gradient:"linear-gradient(135deg,#AB9DFF,#E3FC87)" },
+      { id:"p10", name:"The Knowledge Project", creator:"Shane Parrish · Farnam Street", category:"Business", description:"Learning how to think better and make smarter decisions through interviews with the world's most thoughtful people.", url:"https://open.spotify.com/search/The%20Knowledge%20Project/podcasts", tags:"mental models business thinking decisions", gradient:"linear-gradient(135deg,#C0E0FF,#253A82)" },
+      { id:"p11", name:"Business Wars", creator:"Wondery", category:"Business", description:"Dramatic storytelling of epic battles between iconic companies fighting for dominance.", url:"https://open.spotify.com/search/Business%20Wars/podcasts", tags:"business competition companies history", gradient:"linear-gradient(135deg,#253A82,#FFB2F7)" },
+      { id:"p12", name:"The Indie Hackers Podcast", creator:"Courtland Allen", category:"Business", description:"Builders sharing real revenue numbers, failures, and lessons from bootstrapped online businesses.", url:"https://open.spotify.com/search/The%20Indie%20Hackers%20Podcast/podcasts", tags:"indie hacker startup saas business", gradient:"linear-gradient(135deg,#E3FC87,#AB9DFF)" },
+
+      // ── COMEDY ──
+      { id:"c1", name:"Conan O'Brien Needs a Friend", creator:"Team Coco", category:"Comedy", description:"Loose, charming, celebrity conversations for low-pressure listening and actual laughs.", url:"https://open.spotify.com/search/Conan%20O%27Brien%20Needs%20a%20Friend/podcasts", tags:"funny comedy celebrity casual", gradient:"linear-gradient(135deg,#FFB2F7,#E3FC87)", trending:true },
+      { id:"c2", name:"SmartLess", creator:"Bateman, Hayes & Arnett", category:"Comedy", description:"Three Hollywood funny-men host surprise celebrity guests for chaos, joy, and genuine laughs.", url:"https://open.spotify.com/search/SmartLess/podcasts", tags:"comedy celebrity funny hollywood", gradient:"linear-gradient(135deg,#FFB2F7,#AB9DFF)" },
+      { id:"c3", name:"Normal Gossip", creator:"Kelsey McKinney", category:"Comedy", description:"Delightful, absurd, and ultimately human stories of ordinary people doing extraordinary gossip.", url:"https://open.spotify.com/search/Normal%20Gossip/podcasts", tags:"gossip comedy light casual fun", gradient:"linear-gradient(135deg,#AB9DFF,#FFB2F7)" },
+      { id:"c4", name:"Tiny Meat Gang", creator:"Cody Ko & Noel Miller", category:"Comedy", description:"Two internet-era comedians riff on culture, YouTube, relationships, and anything that cracks them up.", url:"https://open.spotify.com/search/Tiny%20Meat%20Gang/podcasts", tags:"comedy internet youtube culture friends", gradient:"linear-gradient(135deg,#E3FC87,#FFB2F7)" },
+      { id:"c5", name:"Emergency Intercom", creator:"Paige and Enya", category:"Comedy", description:"Two gen-Z best friends talking about the stuff nobody says out loud — with love and chaos.", url:"https://open.spotify.com/search/Emergency%20Intercom/podcasts", tags:"comedy gen-z friends chaos culture", gradient:"linear-gradient(135deg,#FFB2F7,#C0E0FF)" },
+      { id:"c6", name:"This Past Weekend", creator:"Theo Von", category:"Comedy", description:"Theo Von's wildly funny, strangely tender conversations about life, the south, and growing up weird.", url:"https://open.spotify.com/search/This%20Past%20Weekend/podcasts", tags:"comedy standup theo von south stories", gradient:"linear-gradient(135deg,#E3FC87,#AB9DFF)" },
+      { id:"c7", name:"Therapy Gecko", creator:"Lyle Drescher", category:"Comedy", description:"A man dressed as a gecko gives life advice to callers on the internet. Somehow it works beautifully.", url:"https://open.spotify.com/search/Therapy%20Gecko/podcasts", tags:"comedy weird advice gecko surreal", gradient:"linear-gradient(135deg,#AB9DFF,#E3FC87)" },
+      { id:"c8", name:"Giggly Squad", creator:"Hannah Berner & Paige DeSorbo", category:"Comedy", description:"Two best friends keeping it ridiculously real about relationships, pop culture, and the chaos of adulting.", url:"https://open.spotify.com/search/Giggly%20Squad/podcasts", tags:"comedy friends pop culture relationships women", gradient:"linear-gradient(135deg,#FFB2F7,#88A2FF)" },
+
+      // ── LIFESTYLE ──
+      { id:"l1", name:"Anything Goes with Emma Chamberlain", creator:"Emma Chamberlain", category:"Lifestyle", description:"The internet's favorite creator talks about life, anxiety, coffee, and the realities of growing up online.", url:"https://open.spotify.com/search/Anything%20Goes%20with%20Emma%20Chamberlain/podcasts", tags:"lifestyle gen-z growing up internet culture coffee", gradient:"linear-gradient(135deg,#FFB2F7,#E3FC87)", trending:true },
+      { id:"l2", name:"Call Her Daddy", creator:"Alex Cooper", category:"Lifestyle", description:"Brutally honest, hilarious, and culture-defining conversations about relationships, sex, and being a woman.", url:"https://open.spotify.com/search/Call%20Her%20Daddy/podcasts", tags:"lifestyle women relationships sex dating culture", gradient:"linear-gradient(135deg,#AB9DFF,#FFB2F7)", trending:true },
+      { id:"l3", name:"The Skinny Confidential Him & Her", creator:"Lauryn & Michael Bosstick", category:"Lifestyle", description:"Entrepreneurship, relationships, wellness, beauty, and the stuff nobody in their 30s tells you.", url:"https://open.spotify.com/search/The%20Skinny%20Confidential%20Him%20%26%20Her/podcasts", tags:"lifestyle wellness beauty entrepreneur couple", gradient:"linear-gradient(135deg,#C0E0FF,#FFB2F7)" },
+      { id:"l4", name:"Balanced Black Girl", creator:"Les Alfred", category:"Lifestyle", description:"Holistic wellness, personal growth, and living a balanced life from a Black woman's perspective.", url:"https://open.spotify.com/search/Balanced%20Black%20Girl/podcasts", tags:"lifestyle wellness black women personal growth", gradient:"linear-gradient(135deg,#AB9DFF,#C0E0FF)" },
+      { id:"l5", name:"Girls Gotta Eat", creator:"Ashley Hesseltine & Rayna Greenberg", category:"Lifestyle", description:"Two best friends hilariously navigate dating, relationships, and the full messy female experience.", url:"https://open.spotify.com/search/Girls%20Gotta%20Eat/podcasts", tags:"lifestyle dating relationships women comedy funny", gradient:"linear-gradient(135deg,#FFB2F7,#AB9DFF)" },
+      { id:"l6", name:"The Comment Section with Drew Afualo", creator:"Drew Afualo", category:"Lifestyle", description:"Drew reads misogynistic comments out loud and absolutely decimates them. A culture phenomenon.", url:"https://open.spotify.com/search/The%20Comment%20Section%20with%20Drew%20Afualo/podcasts", tags:"lifestyle women culture feminism tiktok comedy", gradient:"linear-gradient(135deg,#AB9DFF,#FFB2F7)" },
+
+      // ── WELLNESS ──
+      { id:"w1", name:"Huberman Lab", creator:"Dr. Andrew Huberman", category:"Wellness", description:"Neuroscience and science-based tools for everyday life — sleep, focus, performance, stress, and more.", url:"https://open.spotify.com/search/Huberman%20Lab/podcasts", tags:"neuroscience health science wellness sleep performance", gradient:"linear-gradient(135deg,#C0E0FF,#88A2FF)", trending:true },
+      { id:"w2", name:"On Purpose with Jay Shetty", creator:"Jay Shetty", category:"Wellness", description:"Former monk Jay Shetty makes wisdom accessible — purpose, mindfulness, and living a meaningful life.", url:"https://open.spotify.com/search/On%20Purpose%20with%20Jay%20Shetty/podcasts", tags:"wellness purpose mindfulness wisdom monk", gradient:"linear-gradient(135deg,#E3FC87,#AB9DFF)" },
+      { id:"w3", name:"The Mel Robbins Podcast", creator:"Mel Robbins", category:"Wellness", description:"Mel delivers real talk on anxiety, confidence, relationships, and taking action on the life you want.", url:"https://open.spotify.com/search/The%20Mel%20Robbins%20Podcast/podcasts", tags:"wellness confidence motivation self talk anxiety", gradient:"linear-gradient(135deg,#FFB2F7,#C0E0FF)" },
+      { id:"w4", name:"Nothing Much Happens", creator:"Kathryn Nicolai", category:"Wellness", description:"Gentle, slow stories designed to help you fall asleep and calm your nervous system at the end of the day.", url:"https://open.spotify.com/search/Nothing%20Much%20Happens/podcasts", tags:"sleep calm wellness relaxation bedtime anxiety", gradient:"linear-gradient(135deg,#C0E0FF,#88A2FF)" },
+      { id:"w5", name:"Ten Percent Happier", creator:"Dan Harris", category:"Wellness", description:"Hardcore skeptic Dan Harris explores meditation, mindfulness, and science-backed happiness without the woo.", url:"https://open.spotify.com/search/Ten%20Percent%20Happier/podcasts", tags:"meditation mindfulness wellness happiness science", gradient:"linear-gradient(135deg,#88A2FF,#C0E0FF)" },
+      { id:"w6", name:"Feel Better, Live More", creator:"Dr. Rangan Chatterjee", category:"Wellness", description:"A UK doctor dismantles the complexity of health and gives you practical, science-backed tools to feel great.", url:"https://open.spotify.com/search/Feel%20Better%2C%20Live%20More/podcasts", tags:"health wellness medicine doctor science practical", gradient:"linear-gradient(135deg,#E3FC87,#C0E0FF)" },
+      { id:"w7", name:"On Being", creator:"Krista Tippett", category:"Wellness", description:"Luminous conversations about meaning, religion, healing, and what it means to be a human in the world.", url:"https://open.spotify.com/search/On%20Being/podcasts", tags:"meaning spirituality wellness culture philosophy", gradient:"linear-gradient(135deg,#AB9DFF,#E3FC87)" },
+      { id:"w8", name:"We Can Do Hard Things", creator:"Glennon Doyle", category:"Wellness", description:"Raw, honest conversations about the things everyone secretly struggles with but nobody talks about.", url:"https://open.spotify.com/search/We%20Can%20Do%20Hard%20Things/podcasts", tags:"wellness women culture personal honest community", gradient:"linear-gradient(135deg,#C0E0FF,#FFB2F7)" },
+
+      // ── SELF IMPROVEMENT ──
+      { id:"si1", name:"The School of Greatness", creator:"Lewis Howes", category:"Self Improvement", description:"Top athletes, business minds, and cultural figures share their path to greatness and resilience.", url:"https://open.spotify.com/search/The%20School%20of%20Greatness/podcasts", tags:"self improvement greatness motivation success mindset", gradient:"linear-gradient(135deg,#E3FC87,#88A2FF)", trending:true },
+      { id:"si2", name:"The Mindset Mentor", creator:"Rob Dial", category:"Self Improvement", description:"Short, punchy episodes about changing your mindset, breaking bad habits, and unlocking your potential.", url:"https://open.spotify.com/search/The%20Mindset%20Mentor/podcasts", tags:"mindset self improvement habits potential growth", gradient:"linear-gradient(135deg,#88A2FF,#FFB2F7)" },
+      { id:"si3", name:"Dare to Lead", creator:"Brené Brown", category:"Self Improvement", description:"Brené Brown explores brave leadership and the courage it takes to be human and vulnerable at work.", url:"https://open.spotify.com/search/Dare%20to%20Lead/podcasts", tags:"leadership self improvement courage brene brown", gradient:"linear-gradient(135deg,#FFB2F7,#AB9DFF)" },
+      { id:"si4", name:"Impact Theory", creator:"Tom Bilyeu", category:"Self Improvement", description:"Conversations with the world's most impactful people about mindset, discipline, and how to change your life.", url:"https://open.spotify.com/search/Impact%20Theory/podcasts", tags:"self improvement mindset impact discipline success", gradient:"linear-gradient(135deg,#253A82,#E3FC87)" },
+      { id:"si5", name:"Good Life Project", creator:"Jonathan Fields", category:"Self Improvement", description:"Conversations about creating a life that feels like you actually chose it — with meaning and vitality.", url:"https://open.spotify.com/search/Good%20Life%20Project/podcasts", tags:"self improvement meaning life purpose fulfillment", gradient:"linear-gradient(135deg,#C0E0FF,#AB9DFF)" },
+
+      // ── MOTIVATION ──
+      { id:"mo1", name:"The Ed Mylett Show", creator:"Ed Mylett", category:"Motivation", description:"High-performance habits and mindset from one of the most energetic motivational voices in the world.", url:"https://open.spotify.com/search/The%20Ed%20Mylett%20Show/podcasts", tags:"motivation performance mindset success habits", gradient:"linear-gradient(135deg,#E3FC87,#253A82)" },
+      { id:"mo2", name:"RISE Podcast", creator:"Rachel Hollis", category:"Motivation", description:"Real talk, real stories, and honest life advice for women who want more from their everyday lives.", url:"https://open.spotify.com/search/RISE%20Podcast/podcasts", tags:"motivation women growth goals life coach", gradient:"linear-gradient(135deg,#FFB2F7,#E3FC87)" },
+      { id:"mo3", name:"Earn Your Happy", creator:"Lori Harder", category:"Motivation", description:"Lori blends business strategy with emotional intelligence and empowerment to help you build a life you love.", url:"https://open.spotify.com/search/Earn%20Your%20Happy/podcasts", tags:"motivation happiness business women empowerment", gradient:"linear-gradient(135deg,#AB9DFF,#FFB2F7)" },
+
+      // ── CELEBRITY / INTERVIEW ──
+      { id:"ce1", name:"Armchair Expert with Dax Shepard", creator:"Dax Shepard", category:"Celebrity", description:"Dax Shepard's long, honest, often hilarious interviews with celebrities, scientists, and thinkers.", url:"https://open.spotify.com/search/Armchair%20Expert%20with%20Dax%20Shepard/podcasts", tags:"celebrity interview dax shepard comedy honest long-form", gradient:"linear-gradient(135deg,#E3FC87,#AB9DFF)", trending:true },
+      { id:"ce2", name:"WTF with Marc Maron", creator:"Marc Maron", category:"Celebrity", description:"One of the originals. Marc has raw, vulnerable, brilliant conversations with artists, comedians, and legends.", url:"https://open.spotify.com/search/WTF%20with%20Marc%20Maron/podcasts", tags:"celebrity interview comedy art culture indie", gradient:"linear-gradient(135deg,#253A82,#FFB2F7)" },
+      { id:"ce3", name:"Table Manners with Jessie Ware", creator:"Jessie Ware", category:"Celebrity", description:"Jessie Ware cooks for celebrity guests, and the dinner table conversations are warm, funny, and genuinely intimate.", url:"https://open.spotify.com/search/Table%20Manners%20with%20Jessie%20Ware/podcasts", tags:"celebrity interview food cooking warm funny uk", gradient:"linear-gradient(135deg,#FFB2F7,#C0E0FF)" },
+      { id:"ce4", name:"The Louis Theroux Podcast", creator:"Louis Theroux & Spotify", category:"Celebrity", description:"Documentary legend Louis Theroux has sharp, curious, beautifully awkward conversations with fascinating people.", url:"https://open.spotify.com/search/The%20Louis%20Theroux%20Podcast/podcasts", tags:"celebrity interview documentary culture uk curious", gradient:"linear-gradient(135deg,#88A2FF,#E3FC87)" },
+
+      // ── POP CULTURE ──
+      { id:"pc1", name:"Keep It", creator:"Crooked Media", category:"Pop Culture", description:"Pop culture, race, politics, and the internet — discussed with wit, warmth, and zero pretension.", url:"https://open.spotify.com/search/Keep%20It/podcasts", tags:"pop culture race politics internet funny", gradient:"linear-gradient(135deg,#FFB2F7,#AB9DFF)" },
+      { id:"pc2", name:"We Might Be Drunk", creator:"Sam Morril & Mark Normand", category:"Pop Culture", description:"Two comedians drink and talk about everything — movies, culture, relationships, and whatever's on their mind.", url:"https://open.spotify.com/search/We%20Might%20Be%20Drunk/podcasts", tags:"pop culture comedy drinking movies friends casual", gradient:"linear-gradient(135deg,#E3FC87,#FFB2F7)" },
+      { id:"pc3", name:"Who? Weekly", creator:"Lindsey Weber & Bobby Finger", category:"Pop Culture", description:"Dedicated entirely to the D-list celebrities you've never quite heard of but can't stop reading about.", url:"https://open.spotify.com/search/Who%3F%20Weekly/podcasts", tags:"pop culture celebrity gossip internet culture", gradient:"linear-gradient(135deg,#AB9DFF,#C0E0FF)" },
+      { id:"pc4", name:"The Rewatchables", creator:"The Ringer", category:"Pop Culture", description:"Bill Simmons and his Ringer pals revisit rewatchable movies with hot takes and pure film joy.", url:"https://open.spotify.com/search/The%20Rewatchables/podcasts", tags:"movies pop culture film rewatchable ringer", gradient:"linear-gradient(135deg,#253A82,#AB9DFF)" },
+
+      // ── POLITICS ──
+      { id:"po1", name:"Pod Save America", creator:"Crooked Media", category:"Politics", description:"Four former Obama staffers break down US politics with clarity, passion, and occasional dark humor.", url:"https://open.spotify.com/search/Pod%20Save%20America/podcasts", tags:"politics obama democracy usa left progressive", gradient:"linear-gradient(135deg,#253A82,#88A2FF)", trending:true },
+      { id:"po2", name:"The NPR Politics Podcast", creator:"NPR", category:"Politics", description:"NPR journalists cover the latest in American politics and explain what it means for everyday life.", url:"https://open.spotify.com/search/The%20NPR%20Politics%20Podcast/podcasts", tags:"politics news npr usa journalism democracy", gradient:"linear-gradient(135deg,#88A2FF,#C0E0FF)" },
+      { id:"po3", name:"Pivot", creator:"Kara Swisher & Scott Galloway", category:"Politics", description:"Kara Swisher and Scott Galloway argue loudly and brilliantly about tech, politics, and power.", url:"https://open.spotify.com/search/Pivot/podcasts", tags:"politics tech power media culture debate", gradient:"linear-gradient(135deg,#E3FC87,#253A82)" },
+      { id:"po4", name:"The Ben Shapiro Show", creator:"The Daily Wire", category:"Politics", description:"Daily commentary and debate on US politics, culture, and current events from a conservative perspective.", url:"https://open.spotify.com/search/The%20Ben%20Shapiro%20Show/podcasts", tags:"politics conservative commentary culture debate", gradient:"linear-gradient(135deg,#253A82,#C0E0FF)" },
+      { id:"po5", name:"Pantsuit Politics", creator:"Sarah Stewart Holland & Beth Silvers", category:"Politics", description:"Two friends from opposite ends of the political spectrum try to understand each other and their country.", url:"https://open.spotify.com/search/Pantsuit%20Politics/podcasts", tags:"politics bipartisan women friendship nuance usa", gradient:"linear-gradient(135deg,#FFB2F7,#88A2FF)" },
+
+      // ── NEWS ──
+      { id:"n1", name:"The Daily", creator:"The New York Times", category:"News", description:"The biggest news stories in the world, explained in twenty minutes. Essential morning listening.", url:"https://open.spotify.com/search/The%20Daily/podcasts", tags:"news daily nyt journalism morning essential", gradient:"linear-gradient(135deg,#88A2FF,#253A82)", trending:true },
+      { id:"n2", name:"Up First", creator:"NPR", category:"News", description:"NPR's morning news brief: three big stories, clearly told, under 15 minutes before your day starts.", url:"https://open.spotify.com/search/Up%20First/podcasts", tags:"news morning npr brief daily current events", gradient:"linear-gradient(135deg,#C0E0FF,#88A2FF)" },
+      { id:"n3", name:"Global News Podcast", creator:"BBC", category:"News", description:"The BBC's flagship global news podcast, twice daily, covering every corner of the world.", url:"https://open.spotify.com/search/Global%20News%20Podcast/podcasts", tags:"news global bbc world journalism daily", gradient:"linear-gradient(135deg,#253A82,#C0E0FF)" },
+      { id:"n4", name:"Sway", creator:"Kara Swisher · NYT", category:"News", description:"Kara Swisher interviews the most powerful people in tech and culture with zero deference.", url:"https://open.spotify.com/search/Sway/podcasts", tags:"news tech power culture kara swisher nyt", gradient:"linear-gradient(135deg,#E3FC87,#88A2FF)" },
+
+      // ── STORYTELLING ──
+      { id:"s1", name:"Heavyweight", creator:"Jonathan Goldstein · Gimlet", category:"Storytelling", description:"Jonathan revisits moments from people's lives that they wish they could go back and change. Devastating and funny.", url:"https://open.spotify.com/search/Heavyweight/podcasts", tags:"storytelling personal emotional narrative character", gradient:"linear-gradient(135deg,#253A82,#AB9DFF)" },
+      { id:"s2", name:"This American Life", creator:"WBEZ Chicago", category:"Storytelling", description:"The gold standard of American narrative journalism — themes, voices, essays, and unforgettable reporting.", url:"https://open.spotify.com/search/This%20American%20Life/podcasts", tags:"storytelling american narrative journalism essay", gradient:"linear-gradient(135deg,#AB9DFF,#C0E0FF)" },
+      { id:"s3", name:"The Moth", creator:"The Moth", category:"Storytelling", description:"Real people stand on a stage with no notes and tell true stories about their own lives. Magic every time.", url:"https://open.spotify.com/search/The%20Moth/podcasts", tags:"storytelling personal true stories live stage", gradient:"linear-gradient(135deg,#C0E0FF,#AB9DFF)" },
+      { id:"s4", name:"Ear Hustle", creator:"Nigel Poor & Earlonne Woods", category:"Storytelling", description:"Stories of life inside San Quentin prison, told by the people who live there.", url:"https://open.spotify.com/search/Ear%20Hustle/podcasts", tags:"storytelling prison social justice narrative humanity", gradient:"linear-gradient(135deg,#15182f,#88A2FF)" },
+      { id:"s5", name:"Snap Judgment", creator:"PRX", category:"Storytelling", description:"Visceral, real-world stories told with vivid sound, music, and emotional punch.", url:"https://open.spotify.com/search/Snap%20Judgment/podcasts", tags:"storytelling real narrative music emotional visceral", gradient:"linear-gradient(135deg,#88A2FF,#AB9DFF)" },
+      { id:"s6", name:"Radiolab", creator:"WNYC Studios", category:"Storytelling", description:"Mind-bending storytelling at the intersection of science, philosophy, and human experience.", url:"https://open.spotify.com/search/Radiolab/podcasts", tags:"science storytelling philosophy education curious", gradient:"linear-gradient(135deg,#88A2FF,#C0E0FF)" },
+      { id:"s7", name:"S-Town", creator:"Brian Reed · Serial Productions", category:"Storytelling", description:"A one-of-a-kind podcast that defies genre. Seven chapters, one obsessive clock-restorer in Alabama. Life-changing.", url:"https://open.spotify.com/search/S-Town/podcasts", tags:"storytelling character mystery south journalism unique", gradient:"linear-gradient(135deg,#253A82,#E3FC87)" },
+      { id:"s8", name:"Dolly Parton's America", creator:"WNYC Studios", category:"Storytelling", description:"A beautiful, timely journey through America's divisions told through the lens of one country music icon.", url:"https://open.spotify.com/search/Dolly%20Parton%27s%20America/podcasts", tags:"storytelling america country music culture dolly parton", gradient:"linear-gradient(135deg,#FFB2F7,#E3FC87)" },
+      { id:"s9", name:"Limetown", creator:"Two-Up Productions", category:"Storytelling", description:"A fictional audio drama mystery about a community of neuroscientists who vanished overnight. Gripping.", url:"https://open.spotify.com/search/Limetown/podcasts", tags:"storytelling fiction mystery thriller drama audio", gradient:"linear-gradient(135deg,#15182f,#AB9DFF)" },
+
+      // ── EDUCATION ──
+      { id:"e1", name:"Freakonomics Radio", creator:"Stephen Dubner", category:"Education", description:"The hidden side of everything, explored with an economist's eye and a journalist's nose for a story.", url:"https://open.spotify.com/search/Freakonomics%20Radio/podcasts", tags:"economics education business culture science hidden", gradient:"linear-gradient(135deg,#C0E0FF,#E3FC87)" },
+      { id:"e2", name:"99% Invisible", creator:"Roman Mars", category:"Education", description:"Design, architecture, and the hidden intent behind everything in the built world.", url:"https://open.spotify.com/search/99%25%20Invisible/podcasts", tags:"design architecture education urban culture invisible", gradient:"linear-gradient(135deg,#88A2FF,#E3FC87)" },
+      { id:"e3", name:"Stuff You Should Know", creator:"iHeart", category:"Education", description:"Josh and Chuck explain how literally everything works, from cremation to slaughterhouses to roller coasters.", url:"https://open.spotify.com/search/Stuff%20You%20Should%20Know/podcasts", tags:"education how things work facts learning casual", gradient:"linear-gradient(135deg,#E3FC87,#C0E0FF)" },
+      { id:"e4", name:"Hidden Brain", creator:"Shankar Vedantam · NPR", category:"Education", description:"Shankar Vedantam explores the unconscious patterns that drive human behavior with science and storytelling.", url:"https://open.spotify.com/search/Hidden%20Brain/podcasts", tags:"psychology science education behavior brain research", gradient:"linear-gradient(135deg,#AB9DFF,#88A2FF)" },
+      { id:"e5", name:"TED Talks Daily", creator:"TED", category:"Education", description:"The world's most powerful short talks — one big idea a day from the TED conference.", url:"https://open.spotify.com/search/TED%20Talks%20Daily/podcasts", tags:"education ideas talks learning science culture", gradient:"linear-gradient(135deg,#C0E0FF,#253A82)" },
+      { id:"e6", name:"Ologies with Alie Ward", creator:"Alie Ward", category:"Education", description:"Alie Ward talks to experts in every 'ology' imaginable — and makes you love every single one of them.", url:"https://open.spotify.com/search/Ologies%20with%20Alie%20Ward/podcasts", tags:"science education experts biology ology fun curious", gradient:"linear-gradient(135deg,#FFB2F7,#E3FC87)" },
+      { id:"e7", name:"Lexicon Valley", creator:"John McWhorter · Slate", category:"Education", description:"Linguist John McWhorter makes language history, slang, and evolution endlessly fascinating.", url:"https://open.spotify.com/search/Lexicon%20Valley/podcasts", tags:"education language linguistics history culture words", gradient:"linear-gradient(135deg,#E3FC87,#AB9DFF)" },
+
+      // ── SCIENCE ──
+      { id:"sc1", name:"Science Vs", creator:"Gimlet", category:"Science", description:"Science vs fads, trends, and deeply held beliefs. Wendy Zukerman gets to the actual facts.", url:"https://open.spotify.com/search/Science%20Vs/podcasts", tags:"science facts health research truth evidence", gradient:"linear-gradient(135deg,#88A2FF,#E3FC87)" },
+      { id:"sc2", name:"Sean Carroll's Mindscape", creator:"Sean Carroll", category:"Science", description:"Physicist Sean Carroll explores ideas at the edge of science, from quantum mechanics to consciousness.", url:"https://open.spotify.com/search/Sean%20Carroll%27s%20Mindscape/podcasts", tags:"physics science quantum consciousness philosophy", gradient:"linear-gradient(135deg,#253A82,#C0E0FF)" },
+      { id:"sc3", name:"Brains On!", creator:"American Public Media", category:"Science", description:"Science for kids and curious adults — co-hosted by real kids who ask the best questions in the universe.", url:"https://open.spotify.com/search/Brains%20On%21/podcasts", tags:"science kids family education curious children", gradient:"linear-gradient(135deg,#C0E0FF,#FFB2F7)" },
+      { id:"sc4", name:"Wow in the World", creator:"Tinkercast · NPR", category:"Science", description:"Guy Raz and Mindy Thomas take kids on science adventures about the most wow-worthy things on earth.", url:"https://open.spotify.com/search/Wow%20in%20the%20World/podcasts", tags:"science kids family npr wonder curiosity children", gradient:"linear-gradient(135deg,#FFB2F7,#E3FC87)" },
+      { id:"sc5", name:"Invisibilia", creator:"NPR", category:"Science", description:"The invisible forces shaping human behavior — beliefs, assumptions, emotions, and the stories we tell ourselves.", url:"https://open.spotify.com/search/Invisibilia/podcasts", tags:"psychology science behavior invisible forces culture", gradient:"linear-gradient(135deg,#AB9DFF,#C0E0FF)" },
+
+      // ── TRUE CRIME ──
+      { id:"tc1", name:"Serial", creator:"Sarah Koenig · Serial Productions", category:"True Crime", description:"The podcast that launched a genre. Season 1 of Serial changed the world of audio storytelling forever.", url:"https://open.spotify.com/search/Serial/podcasts", tags:"true crime mystery murder justice journalism narrative", gradient:"linear-gradient(135deg,#253A82,#88A2FF)" },
+      { id:"tc2", name:"Crime Junkie", creator:"AudioChuck", category:"True Crime", description:"Simple, straightforward true crime stories. No host banter, no ads mid-sentence — just the case.", url:"https://open.spotify.com/search/Crime%20Junkie/podcasts", tags:"true crime cases straightforward weekly", gradient:"linear-gradient(135deg,#15182f,#253A82)", trending:true },
+      { id:"tc3", name:"Rotten Mango", creator:"Stephanie Soo", category:"True Crime", description:"Stephanie Soo tells dark, twisted stories with warmth, care, and brilliant storytelling that hooks you completely.", url:"https://open.spotify.com/search/Rotten%20Mango/podcasts", tags:"true crime storytelling dark twisted compassion", gradient:"linear-gradient(135deg,#AB9DFF,#253A82)" },
+      { id:"tc4", name:"Morbid", creator:"Alaina Urquhart & Ash Kelley", category:"True Crime", description:"Two Massachusetts girls dig deep into true crime cases with empathy, detail, and dark humor.", url:"https://open.spotify.com/search/Morbid/podcasts", tags:"true crime comedy dark humor empathy women", gradient:"linear-gradient(135deg,#253A82,#FFB2F7)" },
+      { id:"tc5", name:"Dateline NBC", creator:"NBC News", category:"True Crime", description:"The iconic TV franchise in podcast form — long, detailed, broadcast-quality crime investigations.", url:"https://open.spotify.com/search/Dateline%20NBC/podcasts", tags:"true crime nbc broadcast investigation journalism", gradient:"linear-gradient(135deg,#88A2FF,#15182f)" },
+      { id:"tc6", name:"Last Podcast on the Left", creator:"Exactly Right Media", category:"True Crime", description:"Three comedians cover everything from serial killers to cults to the paranormal with deranged humor.", url:"https://open.spotify.com/search/Last%20Podcast%20on%20the%20Left/podcasts", tags:"true crime comedy paranormal cults horror", gradient:"linear-gradient(135deg,#15182f,#AB9DFF)" },
+
+      // ── TECHNOLOGY ──
+      { id:"t1", name:"Lex Fridman Podcast", creator:"Lex Fridman", category:"Technology", description:"Long-form, intense conversations with scientists, engineers, and thinkers about AI, humanity, and meaning.", url:"https://open.spotify.com/search/Lex%20Fridman%20Podcast/podcasts", tags:"tech ai science philosophy long-form deep", gradient:"linear-gradient(135deg,#15182f,#253A82)" },
+      { id:"t2", name:"Darknet Diaries", creator:"Jack Rhysider", category:"Technology", description:"True stories from the dark side of the internet: hacks, breaches, and the people behind them.", url:"https://open.spotify.com/search/Darknet%20Diaries/podcasts", tags:"hacking security cyber tech thriller narrative", gradient:"linear-gradient(135deg,#15182f,#88A2FF)" },
+      { id:"t3", name:"Hard Fork", creator:"Kevin Roose & Casey Newton · NYT", category:"Technology", description:"Two journalists make sense of the chaos in tech — from AI to social media to Silicon Valley drama.", url:"https://open.spotify.com/search/Hard%20Fork/podcasts", tags:"tech news ai social media silicon valley nyt", gradient:"linear-gradient(135deg,#88A2FF,#253A82)", trending:true },
+      { id:"t4", name:"Accidental Tech Podcast", creator:"Marco Arment, Casey Liss & John Siracusa", category:"Technology", description:"Three Apple nerds talk Apple, programming, and tech culture with obsessive detail and lovable nerdery.", url:"https://open.spotify.com/search/Accidental%20Tech%20Podcast/podcasts", tags:"tech apple programming nerds culture software", gradient:"linear-gradient(135deg,#C0E0FF,#88A2FF)" },
+      { id:"t5", name:"Syntax.fm", creator:"Wes Bos & Scott Tolinski", category:"Technology", description:"Two developers cover front-end, JS, career growth, and the daily life of a professional web developer.", url:"https://open.spotify.com/search/Syntax.fm/podcasts", tags:"tech web development javascript programming career", gradient:"linear-gradient(135deg,#E3FC87,#88A2FF)" },
+      { id:"t6", name:"The Vergecast", creator:"The Verge", category:"Technology", description:"Nilay Patel and The Verge crew discuss the week's biggest tech news with wit and sharp media criticism.", url:"https://open.spotify.com/search/The%20Vergecast/podcasts", tags:"tech news media culture the verge gadgets", gradient:"linear-gradient(135deg,#AB9DFF,#253A82)" },
+
+      // ── FINANCE ──
+      { id:"f1", name:"We Study Billionaires", creator:"The Investor's Podcast Network", category:"Finance", description:"Investing lessons from history's most successful investors, explained with clarity and long-term perspective.", url:"https://open.spotify.com/search/We%20Study%20Billionaires/podcasts", tags:"investing finance billionaires stocks value", gradient:"linear-gradient(135deg,#E3FC87,#253A82)" },
+      { id:"f2", name:"Motley Fool Money", creator:"The Motley Fool", category:"Finance", description:"Business analysis, stock market news, and investing ideas from The Motley Fool's team every week.", url:"https://open.spotify.com/search/Motley%20Fool%20Money/podcasts", tags:"finance investing stocks market motley fool", gradient:"linear-gradient(135deg,#88A2FF,#E3FC87)" },
+      { id:"f3", name:"Afford Anything", creator:"Paula Pant", category:"Finance", description:"You can afford anything, but not everything. Paula Pant explores trade-offs, freedom, and financial independence.", url:"https://open.spotify.com/search/Afford%20Anything/podcasts", tags:"finance independence frugal freedom money lifestyle", gradient:"linear-gradient(135deg,#C0E0FF,#E3FC87)" },
+      { id:"f4", name:"The Ramsey Show", creator:"Ramsey Network", category:"Finance", description:"Dave Ramsey takes calls about debt, budgeting, investing, and real financial crises with zero sugarcoating.", url:"https://open.spotify.com/search/The%20Ramsey%20Show/podcasts", tags:"finance debt budget ramsey personal money calls", gradient:"linear-gradient(135deg,#253A82,#E3FC87)" },
+      { id:"f5", name:"BiggerPockets Money", creator:"BiggerPockets", category:"Finance", description:"Financial independence, real estate, and money strategy for people who take their future seriously.", url:"https://open.spotify.com/search/BiggerPockets%20Money/podcasts", tags:"finance real estate investing independence fire", gradient:"linear-gradient(135deg,#E3FC87,#AB9DFF)" },
+
+      // ── RELATIONSHIPS ──
+      { id:"r1", name:"Where Should We Begin?", creator:"Esther Perel · Audible", category:"Relationships", description:"World-renowned couples therapist Esther Perel records real therapy sessions with real couples. Extraordinary.", url:"https://open.spotify.com/search/Where%20Should%20We%20Begin%3F/podcasts", tags:"relationships couples therapy love marriage esther perel", gradient:"linear-gradient(135deg,#FFB2F7,#C0E0FF)" },
+      { id:"r2", name:"Love Life with Matthew Hussey", creator:"Matthew Hussey", category:"Relationships", description:"Practical, warm, and surprisingly deep advice on dating, relationships, and building the love life you want.", url:"https://open.spotify.com/search/Love%20Life%20with%20Matthew%20Hussey/podcasts", tags:"relationships dating love advice practical women", gradient:"linear-gradient(135deg,#FFB2F7,#AB9DFF)" },
+      { id:"r3", name:"The Relationship School Podcast", creator:"Jayson Gaddis", category:"Relationships", description:"Real skills for real relationships — conflict, communication, and emotional intelligence explored with depth.", url:"https://open.spotify.com/search/The%20Relationship%20School%20Podcast/podcasts", tags:"relationships skills emotional intelligence conflict communication", gradient:"linear-gradient(135deg,#C0E0FF,#FFB2F7)" },
+
+      // ── PHILOSOPHY ──
+      { id:"ph1", name:"Philosophize This!", creator:"Stephen West", category:"Philosophy", description:"A chronological journey through the history of philosophy, explained with passion, humor, and clarity.", url:"https://open.spotify.com/search/Philosophize%20This%21/podcasts", tags:"philosophy history ideas thinking education", gradient:"linear-gradient(135deg,#253A82,#AB9DFF)" },
+      { id:"ph2", name:"Revisionist History", creator:"Malcolm Gladwell", category:"Philosophy", description:"Malcolm Gladwell reexamines overlooked people, events, and ideas that deserve a second look.", url:"https://open.spotify.com/search/Revisionist%20History/podcasts", tags:"philosophy culture history revisionism gladwell ideas", gradient:"linear-gradient(135deg,#AB9DFF,#FFB2F7)" },
+      { id:"ph3", name:"Philosophically Challenged", creator:"Paul Skallas", category:"Philosophy", description:"Applied Nietzsche, Stoicism, and classic philosophy to modern life with unapologetic directness.", url:"https://open.spotify.com/search/Philosophically%20Challenged/podcasts", tags:"philosophy nietzsche stoic modern applied culture", gradient:"linear-gradient(135deg,#E3FC87,#253A82)" },
+
+      // ── GAMING ──
+      { id:"g1", name:"Kinda Funny Games Daily", creator:"Kinda Funny", category:"Gaming", description:"The daily show covering everything in video games with passionate, opinionated, lovable hosts.", url:"https://open.spotify.com/search/Kinda%20Funny%20Games%20Daily/podcasts", tags:"gaming video games daily news reviews culture", gradient:"linear-gradient(135deg,#AB9DFF,#E3FC87)", trending:true },
+      { id:"g2", name:"The Besties", creator:"The Verge / Polygon", category:"Gaming", description:"Four friends who work in games argue about the best games ever made. Warm, funny, definitive.", url:"linear-gradient(135deg,#88A2FF,#FFB2F7)", url:"https://open.spotify.com/search/The%20Besties/podcasts", tags:"gaming video games reviews recommendations culture", gradient:"linear-gradient(135deg,#88A2FF,#FFB2F7)" },
+      { id:"g3", name:"Game Maker's Notebook", creator:"Academy of Interactive Arts & Sciences", category:"Gaming", description:"Inside conversations with the people who make the games you love — design, creativity, and craft.", url:"https://open.spotify.com/search/Game%20Maker%27s%20Notebook/podcasts", tags:"gaming game design development craft inside", gradient:"linear-gradient(135deg,#253A82,#E3FC87)" },
+      { id:"g4", name:"Dropped Frames", creator:"Cohh Carnage, Bikeman & Ellohime", category:"Gaming", description:"Long, friendly conversations about everything happening in the gaming and streaming world.", url:"https://open.spotify.com/search/Dropped%20Frames/podcasts", tags:"gaming streaming twitch culture news long-form", gradient:"linear-gradient(135deg,#E3FC87,#AB9DFF)" },
+
+      // ── BOOKS ──
+      { id:"b1", name:"The New Yorker: Fiction", creator:"The New Yorker", category:"Books", description:"A New Yorker writer reads and discusses a short story from the magazine's archive. Sublime.", url:"https://open.spotify.com/search/The%20New%20Yorker%3A%20Fiction/podcasts", tags:"books fiction short stories literature new yorker", gradient:"linear-gradient(135deg,#C0E0FF,#253A82)" },
+      { id:"b2", name:"Currently Reading", creator:"Kaytee & Rebekah", category:"Books", description:"Two book-obsessed friends read and discuss everything — from literary fiction to self-help to thrillers.", url:"https://open.spotify.com/search/Currently%20Reading/podcasts", tags:"books reading fiction nonfiction recommendations literary", gradient:"linear-gradient(135deg,#FFB2F7,#E3FC87)" },
+      { id:"b3", name:"Book Riot: Reading Glasses", creator:"Book Riot", category:"Books", description:"Practical, warm advice about how to find more time to read and build better reading habits.", url:"https://open.spotify.com/search/Book%20Riot%3A%20Reading%20Glasses/podcasts", tags:"books reading habits recommendations bookish culture", gradient:"linear-gradient(135deg,#AB9DFF,#C0E0FF)" },
+
+      // ── HISTORY ──
+      { id:"h1", name:"Stuff You Missed in History Class", creator:"iHeart", category:"History", description:"Fascinating stories from overlooked, forgotten, and untold corners of history.", url:"https://open.spotify.com/search/Stuff%20You%20Missed%20in%20History%20Class/podcasts", tags:"history overlooked forgotten stories education", gradient:"linear-gradient(135deg,#E3FC87,#253A82)" },
+      { id:"h2", name:"Hardcore History", creator:"Dan Carlin", category:"History", description:"Legendary, marathon-length history episodes that make you feel like you were there. True commitment required.", url:"https://open.spotify.com/search/Hardcore%20History/podcasts", tags:"history epic long dan carlin war deep ancient", gradient:"linear-gradient(135deg,#15182f,#E3FC87)" },
+      { id:"h3", name:"The Rest Is History", creator:"Tom Holland & Dominic Sandbrook", category:"History", description:"Two brilliant British historians make history wildly entertaining, funny, and irreverently deep.", url:"https://open.spotify.com/search/The%20Rest%20Is%20History/podcasts", tags:"history british funny entertaining scholars uk", gradient:"linear-gradient(135deg,#C0E0FF,#253A82)" },
+      { id:"h4", name:"American History Tellers", creator:"Wondery", category:"History", description:"Narrative journalism telling the history of America's most dramatic chapters with detail and drama.", url:"https://open.spotify.com/search/American%20History%20Tellers/podcasts", tags:"history america narrative drama journalism", gradient:"linear-gradient(135deg,#88A2FF,#E3FC87)" },
+      { id:"h5", name:"Throughline", creator:"NPR", category:"History", description:"NPR traces the deep roots of today's most pressing issues back through history.", url:"https://open.spotify.com/search/Throughline/podcasts", tags:"history society roots current events npr", gradient:"linear-gradient(135deg,#253A82,#C0E0FF)" },
+
+      // ── SPORTS ──
+      { id:"sp1", name:"New Heights with Jason and Travis Kelce", creator:"Wave Sports + Entertainment", category:"Sports", description:"NFL brothers Jason and Travis Kelce give unfiltered, funny, deeply brotherly takes on football and life.", url:"https://open.spotify.com/search/New%20Heights%20with%20Jason%20and%20Travis%20Kelce/podcasts", tags:"sports nfl football kelce brothers funny", gradient:"linear-gradient(135deg,#88A2FF,#E3FC87)", trending:true },
+      { id:"sp2", name:"Pardon My Take", creator:"Barstool Sports", category:"Sports", description:"Big Cat and PFT Commenter make sports funny, stupid, and bingeable every single weekday.", url:"https://open.spotify.com/search/Pardon%20My%20Take/podcasts", tags:"sports funny barstool nfl comedy analysis", gradient:"linear-gradient(135deg,#E3FC87,#FFB2F7)" },
+      { id:"sp3", name:"The Bill Simmons Podcast", creator:"The Ringer", category:"Sports", description:"The sports media legend covers NBA, NFL, and culture with friends, gamblers, and celebrities.", url:"https://open.spotify.com/search/The%20Bill%20Simmons%20Podcast/podcasts", tags:"sports nba nfl basketball culture media", gradient:"linear-gradient(135deg,#88A2FF,#E3FC87)" },
+      { id:"sp4", name:"The Ringer NBA Show", creator:"The Ringer", category:"Sports", description:"The deepest daily NBA coverage — trades, drama, analysis, and hot takes from The Ringer's basketball nerds.", url:"https://open.spotify.com/search/The%20Ringer%20NBA%20Show/podcasts", tags:"sports nba basketball daily analysis culture", gradient:"linear-gradient(135deg,#253A82,#88A2FF)" },
+      { id:"sp5", name:"30 for 30 Podcasts", creator:"ESPN", category:"Sports", description:"The beloved ESPN documentary series in long-form audio — incredible sports stories, beautifully told.", url:"https://open.spotify.com/search/30%20for%2030%20Podcasts/podcasts", tags:"sports stories documentary espn narrative history", gradient:"linear-gradient(135deg,#E3FC87,#253A82)" },
+      { id:"sp6", name:"Fantasy Footballers", creator:"The Fantasy Footballers", category:"Sports", description:"America's leading fantasy football podcast with expert analysis, rankings, and player news.", url:"https://open.spotify.com/search/Fantasy%20Footballers/podcasts", tags:"sports fantasy football nfl analysis picks", gradient:"linear-gradient(135deg,#AB9DFF,#88A2FF)" },
+
+      // ── SOCIETY ──
+      { id:"so1", name:"Code Switch", creator:"NPR", category:"Society", description:"NPR journalists of color talk honestly about race, identity, and the ways it shapes everything around us.", url:"https://open.spotify.com/search/Code%20Switch/podcasts", tags:"society race identity culture npr journalism", gradient:"linear-gradient(135deg,#FFB2F7,#253A82)" },
+      { id:"so2", name:"Switched on Pop", creator:"Nate Sloan & Charlie Harding", category:"Society", description:"Music scholars break down the stories in pop songs, why they work, and what they reveal about culture.", url:"https://open.spotify.com/search/Switched%20on%20Pop/podcasts", tags:"society pop music culture analysis scholars", gradient:"linear-gradient(135deg,#AB9DFF,#FFB2F7)" },
+      { id:"so3", name:"Stuff Mom Never Told You", creator:"iHeart", category:"Society", description:"Thoughtful, researched conversations about gender, feminism, culture, and the female experience.", url:"https://open.spotify.com/search/Stuff%20Mom%20Never%20Told%20You/podcasts", tags:"feminism gender culture society women", gradient:"linear-gradient(135deg,#FFB2F7,#AB9DFF)" },
+      { id:"so4", name:"Maintenance Phase", creator:"Aubrey Gordon & Michael Hobbes", category:"Society", description:"Debunking the junk science behind wellness and weight loss — with receipts, empathy, and incisive research.", url:"https://open.spotify.com/search/Maintenance%20Phase/podcasts", tags:"society wellness health science culture debunking", gradient:"linear-gradient(135deg,#C0E0FF,#FFB2F7)" },
+      { id:"so5", name:"You're Wrong About", creator:"Sarah Marshall", category:"Society", description:"Revisiting moral panics, news stories, and people who got a raw deal from the media and history.", url:"https://open.spotify.com/search/You%27re%20Wrong%20About/podcasts", tags:"society history culture media morality revisionism", gradient:"linear-gradient(135deg,#E3FC87,#253A82)" },
+
+      // ── PARENTING ──
+      { id:"pa1", name:"Unruffled with Janet Lansbury", creator:"JLML Press", category:"Parenting", description:"Calm, respectful, deeply reassuring parenting advice from the world's most trusted gentle-parenting voice.", url:"https://open.spotify.com/search/Unruffled%20with%20Janet%20Lansbury/podcasts", tags:"parenting children gentle respectful calm toddlers", gradient:"linear-gradient(135deg,#C0E0FF,#E3FC87)" },
+      { id:"pa2", name:"Good Inside with Dr. Becky Kennedy", creator:"Dr. Becky Kennedy", category:"Parenting", description:"Dr. Becky reframes difficult parenting moments as opportunities for connection rather than control.", url:"https://open.spotify.com/search/Good%20Inside%20with%20Dr.%20Becky%20Kennedy/podcasts", tags:"parenting psychology connection gentle dr becky children", gradient:"linear-gradient(135deg,#FFB2F7,#C0E0FF)", trending:true },
+      { id:"pa3", name:"One Bad Mother", creator:"Biz Ellis & Theresa Thorn", category:"Parenting", description:"Two moms keep it completely real about the exhaustion, joy, and absurdity of parenthood. Zero judgment.", url:"https://open.spotify.com/search/One%20Bad%20Mother/podcasts", tags:"parenting mothers humor real honest women", gradient:"linear-gradient(135deg,#FFB2F7,#AB9DFF)" },
+      { id:"pa4", name:"Raising Good Humans", creator:"Aliza Pressman", category:"Parenting", description:"Evidence-based parenting strategies from developmental psychologist Dr. Aliza Pressman.", url:"https://open.spotify.com/search/Raising%20Good%20Humans/podcasts", tags:"parenting developmental psychology evidence children growth", gradient:"linear-gradient(135deg,#C0E0FF,#AB9DFF)" },
+
+      // ── KIDS & FAMILY ──
+      { id:"k1", name:"Story Pirates", creator:"Story Pirates", category:"Kids & Family", description:"Kids submit stories and professional actors and comedians bring them to life in hilarious, wild ways.", url:"https://open.spotify.com/search/Story%20Pirates/podcasts", tags:"kids family stories comedy creativity children imagination", gradient:"linear-gradient(135deg,#FFB2F7,#E3FC87)" },
+      { id:"k2", name:"Circle Round", creator:"WBUR Boston", category:"Kids & Family", description:"Folktales from around the world are reimagined as modern audio plays, with music and beautiful storytelling.", url:"https://open.spotify.com/search/Circle%20Round/podcasts", tags:"kids family folktales world stories audio plays culture", gradient:"linear-gradient(135deg,#C0E0FF,#FFB2F7)" },
+      { id:"k3", name:"Goodnight Stories for Rebel Girls", creator:"Rebel Girls", category:"Kids & Family", description:"Inspiring bedtime stories about real extraordinary women from history, read by incredible voices.", url:"https://open.spotify.com/search/Goodnight%20Stories%20for%20Rebel%20Girls/podcasts", tags:"kids family girls history inspiration bedtime women rebels", gradient:"linear-gradient(135deg,#FFB2F7,#AB9DFF)", trending:true },
+      { id:"k4", name:"Wow in the World", creator:"Tinkercast · NPR", category:"Kids & Family", description:"Guy Raz and Mindy Thomas take kids on jaw-dropping science and wonder adventures.", url:"https://open.spotify.com/search/Wow%20in%20the%20World/podcasts", tags:"kids family science wonder npr children adventure", gradient:"linear-gradient(135deg,#E3FC87,#C0E0FF)" },
+      { id:"k5", name:"The Unexpectables", creator:"The Unexpectables", category:"Kids & Family", description:"A family-friendly D&D actual-play podcast full of adventure, creativity, humor, and heart.", url:"https://open.spotify.com/search/The%20Unexpectables/podcasts", tags:"kids family dnd roleplay adventure fantasy imagination", gradient:"linear-gradient(135deg,#AB9DFF,#E3FC87)" },
+      { id:"k6", name:"Six Minutes", creator:"Gen-Z Media", category:"Kids & Family", description:"A gripping mystery podcast for kids — Harper gets six minutes of audio per day and has to solve the puzzle.", url:"https://open.spotify.com/search/Six%20Minutes/podcasts", tags:"kids family mystery thriller audio adventure suspense", gradient:"linear-gradient(135deg,#88A2FF,#FFB2F7)" },
+      { id:"k7", name:"Tumble Science Podcast for Kids", creator:"Lindsay Patterson & Marshall Escamilla", category:"Kids & Family", description:"Science discovery stories for curious kids — how science works, who does it, and why it matters.", url:"https://open.spotify.com/search/Tumble%20Science%20Podcast%20for%20Kids/podcasts", tags:"kids family science discovery research curiosity learning", gradient:"linear-gradient(135deg,#E3FC87,#88A2FF)" },
+
+      // ── FASHION ──
+      { id:"fa1", name:"The Run-Through with Vogue", creator:"Vogue", category:"Fashion", description:"Inside Vogue's world — editors discuss runway shows, beauty, culture, and what fashion means right now.", url:"https://open.spotify.com/search/The%20Run-Through%20with%20Vogue/podcasts", tags:"fashion vogue runway beauty culture editor luxury", gradient:"linear-gradient(135deg,#FFB2F7,#AB9DFF)" },
+      { id:"fa2", name:"Throwing Fits", creator:"James Harris & Lawrence Schlossman", category:"Fashion", description:"Two obsessive menswear guys talk style, brands, culture, and what it all means with contagious passion.", url:"https://open.spotify.com/search/Throwing%20Fits/podcasts", tags:"fashion menswear style brands culture streetwear", gradient:"linear-gradient(135deg,#253A82,#FFB2F7)" },
+      { id:"fa3", name:"Who What Wear", creator:"Who What Wear", category:"Fashion", description:"Style trends, interviews with designers, and the cultural forces shaping what we wear.", url:"https://open.spotify.com/search/Who%20What%20Wear/podcasts", tags:"fashion trends style women culture designers", gradient:"linear-gradient(135deg,#AB9DFF,#C0E0FF)" },
+    ];
+
+
+
+    // ─── STATE ─────────────────────────────────────────────────────────────────
+    const FOLLOW_KEY = "sweetpod_podcast_follows";
+    let categoryFilter = "all";
+    let currentView = "podcasts";
+
+    function getFollows(key){ try { return JSON.parse(localStorage.getItem(key)) || []; } catch(e){ return []; } }
+    function saveFollows(key, f){ localStorage.setItem(key, JSON.stringify(f)); }
+    function toggleFollow(id){ const f=getFollows(FOLLOW_KEY); saveFollows(FOLLOW_KEY, f.includes(id)?f.filter(x=>x!==id):[...f,id]); renderPodcasts(); }
+    function setCategory(btn){ document.querySelectorAll("#pillRow .pill").forEach(p=>p.classList.remove("active")); btn.classList.add("active"); categoryFilter=btn.dataset.category; renderPodcasts(); }
+    function setView(view, btn){ currentView=view; document.querySelectorAll(".discover-tab").forEach(b=>b.classList.remove("active")); btn.classList.add("active"); }
+
+    const CATEGORY_ICONS = {
+      "Business":"💼","Comedy":"😂","Lifestyle":"✨","Storytelling":"📖","Education":"🧠",
+      "True Crime":"🔍","Wellness":"🌿","Technology":"⚡","Science":"🔬","Society":"🌍",
+      "History":"🏛️","Sports":"🏆","Politics":"🗳️","News":"📰","Self Improvement":"🚀",
+      "Celebrity":"⭐","Pop Culture":"🎬","Relationships":"💕","Finance":"💰","Philosophy":"🤔",
+      "Gaming":"🎮","Books":"📚","Parenting":"👨‍👩‍👧","Kids & Family":"👶","Fashion":"👗","Motivation":"💥"
+    };
+
+    function renderPodcasts(){
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const follows = getFollows(FOLLOW_KEY);
+      const filtered = podcasts.filter(p =>
+        (categoryFilter==="all" || p.category===categoryFilter) &&
+        (!q || `${p.name} ${p.creator} ${p.category} ${p.description} ${p.tags}`.toLowerCase().includes(q))
+      );
+      document.getElementById("emptyState").classList.toggle("hidden", filtered.length > 0);
+      document.getElementById("podcastGrid").innerHTML = filtered.map(p => {
+        const following = follows.includes(p.id);
+        const icon = CATEGORY_ICONS[p.category] || "🎙️";
+        const isTrending = p.trending ? `<span class="trending-badge">🔥 Trending</span>` : "";
+        return `<article class="pc-card">
+          <a class="pc-cover" href="${p.url}" target="_blank" rel="noopener noreferrer" style="background:${p.gradient}" aria-label="Listen to ${p.name}">
+            <span class="pc-cover-icon">${icon}</span>
+            ${isTrending}
+            <span class="pc-listen-overlay">
+              <svg width="32" height="32" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" style="display:inline-block;vertical-align:middle;flex-shrink:0;margin-right:2px"><path d="M4,46 C4,22 16,4 40,4 C54,4 58,16 58,36 C58,52 50,60 36,60 C16,60 4,56 4,46Z" fill="#C0E0FF"/><path d="M96,46 C96,22 84,4 60,4 C46,4 42,16 42,36 C42,52 50,60 64,60 C84,60 96,56 96,46Z" fill="#AB9DFF"/><path d="M4,54 C4,78 16,96 40,96 C54,96 58,84 58,64 C58,48 50,40 36,40 C16,40 4,44 4,54Z" fill="#E3FC87"/><circle cx="69" cy="69" r="27" fill="#253A82"/></svg>
+              Listen
+            </span>
+          </a>
+          <div class="pc-body">
+            <div class="pc-cat"><span class="pc-cat-chip">${icon} ${p.category}</span></div>
+            <h3 class="pc-name">${p.name}</h3>
+            <div class="pc-creator">${p.creator}</div>
+            <p class="pc-desc">${p.description}</p>
+            <div class="pc-actions">
+              <a class="pc-btn-listen" href="${p.url}" target="_blank" rel="noopener noreferrer">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                Listen
+              </a>
+              <button class="pc-btn-follow ${following?"is-following":""}" onclick="toggleFollow('${p.id}')">
+                ${following ? `<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg> Following` : `+ Follow`}
+              </button>
+            </div>
+          </div>
+        </article>`;
+      }).join("");
+    }
+
+
+
+    function renderTrending(){
+      const trending = podcasts.filter(p=>p.trending);
+      document.getElementById("trendingStrip").innerHTML = trending.map(p =>
+        `<button class="trending-chip" onclick="filterToTrending('${p.category}')"><span class="chip-icon">${p.category==='Kids & Family'?'👶':p.category==='Comedy'?'😂':p.category==='Wellness'?'🌿':p.category==='Business'?'💼':p.category==='True Crime'?'🔍':p.category==='Sports'?'🏆':p.category==='Technology'?'⚡':p.category==='News'?'📰':p.category==='Parenting'?'👨‍👩‍👧':p.category==='Lifestyle'?'✨':p.category==='Self Improvement'?'🚀':p.category==='Celebrity'?'⭐':p.category==='Politics'?'🗳️':'🎙️'}</span> ${p.name}</button>`
+      ).join("");
+    }
+
+    function filterToTrending(category){
+      setView('podcasts', document.querySelector('.discover-tab'));
+      const btn = document.querySelector(`[data-category="${category}"]`);
+      if(btn) setCategory(btn);
+      else { const all=document.querySelector('[data-category="all"]'); if(all) setCategory(all); }
+    }
+
+    // read URL param for category pre-filter
+    (function(){
+      const params = new URLSearchParams(window.location.search);
+      const cat = params.get("cat");
+      if(cat){
+        categoryFilter = cat;
+        document.querySelectorAll(".pill").forEach(p=>{ p.classList.toggle("active", p.dataset.category===cat); });
+      }
+      renderTrending();
+      renderPodcasts();
+    })();
+
+    // nav profile
+    (function(){ const s = localStorage.getItem("sweetpod_profile"); if(s){ try { const p=JSON.parse(s); document.getElementById("navRight").innerHTML=`<a class="nav-profile-btn" href="index.html"><span>${p.avatar}</span> ${p.display}</a>`; } catch(e){} } })();
+  </script>
+</body>
+</html>
